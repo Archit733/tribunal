@@ -1,6 +1,6 @@
 # The Tribunal: specification
 
-**Version:** 0.1, draft for approval · **Date:** 21 December 2026 · **Owner:** Archit Bhatia
+**Version:** 0.2, draft for approval · **Date:** 21 December 2026 · **Owner:** Archit Bhatia
 **Status:** a hypothesis. It is revised after every build turn; changes are listed in section 11.
 
 ## 1. Goal and reason
@@ -197,8 +197,9 @@ The six checklists are committed with a short comparison of quality, cost and ti
 
 **Final, 24 December 2026, 23:59:** the public repository with tests, README and audit trail; the deployed app with at least one example run; the six evaluation runs with checklists and comparison.
 
-**Audit trail:** for each build turn, one record linking the part of this specification it serves, the instruction given to OpenCode, the commits, the checks run and what the owner decided.
+**Audit trail:** for each build turn, one record linking the part of this specification it serves, the instruction given to Claude Code, the commits, the checks run and what the owner decided.
 
 | Version | Date | Change | Why |
 |---|---|---|---|
 | 0.1 | 21 Dec 2026 | First draft | Start of the project |
+| 0.2 | 21 Dec 2026 | Claude Code is the coding agent; `CLAUDE.md` is the main context file | Owner's decision |
