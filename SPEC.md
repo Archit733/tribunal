@@ -1,6 +1,6 @@
 # The Tribunal: specification
 
-**Version:** 0.2, draft for approval · **Date:** 21 December 2026 · **Owner:** Archit Bhatia
+**Version:** 1.0, approved by the owner · **Date:** 21 December 2026 · **Owner:** Archit Bhatia
 **Status:** a hypothesis. It is revised after every build turn; changes are listed in section 11.
 
 ## 1. Goal and reason
@@ -202,4 +202,5 @@ The six checklists are committed with a short comparison of quality, cost and ti
 | Version | Date | Change | Why |
 |---|---|---|---|
 | 0.1 | 21 Dec 2026 | First draft | Start of the project |
-| 0.2 | 21 Dec 2026 | Claude Code is the coding agent; `CLAUDE.md` is the main context file | Owner's decision |
+| 0.2 | 21 Dec 2026 | Claude Code is the coding agent; `CLAUDE.md` is the main context file | Owner's decision; the teacher told the owner to use Claude Code |
+| 1.0 | 21 Dec 2026 | Approved, with no change to the requirements | The owner has read it |
