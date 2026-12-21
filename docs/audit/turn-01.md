@@ -13,10 +13,10 @@ The agent proposed this turn and the owner replied "Approve the plan":
 
 ## Commits
 
-- \`a93ae3f\` Add the official charge sheet and seven profiles word for word from the case pack
-- \`5beb1a0\` Add tests for the output formats, written from spec 3.3 before the code
-- \`f7c9cbf\` Check model replies against spec 3.3 and refuse, never repair, anything malformed
-- \`2d33e0c\` Run the tests on every push so a failing change is visible
+- `a93ae3f` Add the official charge sheet and seven profiles word for word from the case pack
+- `5beb1a0` Add tests for the output formats, written from spec 3.3 before the code
+- `f7c9cbf` Check model replies against spec 3.3 and refuse, never repair, anything malformed
+- `2d33e0c` Run the tests on every push so a failing change is visible
 
 The commit that adds this record also adds the test command to `CLAUDE.md`.
 
