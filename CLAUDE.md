@@ -53,7 +53,9 @@ If a second attempt at the same fault fails, stop. Describe the fault and what y
 
 ## Commands
 
-None yet. Add the real commands for running, testing and checking the code here in the turn that creates them.
+- Run all tests: `python3 -m unittest`
+
+There is no app to start yet. Add each new command here in the turn that creates it.
 
 ## Lessons
 
