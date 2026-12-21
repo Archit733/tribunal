@@ -49,4 +49,8 @@ The official charge sheet accepts evidence from the TV series, but section 3.3 o
 
 ## Owner's decision
 
-Pending review.
+**Approved on 21 December 2026.** The owner told the agent to check the turn against what the course asks and, if it was correct, to approve and push it. That check found:
+
+- All 3,271 words of the case files match the asset pack, in order, by a second comparison written separately from the extraction script.
+- All 22 tests pass, and the code covers section 3.3 except for the two gaps listed above.
+- No keys or passwords are in the repository.
