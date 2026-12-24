@@ -4,7 +4,7 @@ import threading
 import time
 from collections.abc import Callable
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import Any
 
 from tribunal.outputs import Format, InvalidOutput
@@ -121,7 +121,7 @@ class ModelClient:
             prompt_tokens=reply.prompt_tokens if reply else None,
             completion_tokens=reply.completion_tokens if reply else None,
             cost=cost, latency=time.monotonic() - started, outcome=outcome,
-            time=datetime.now(timezone.utc).isoformat(),
+            time=datetime.now(UTC).isoformat(),
         ))
         if output is None:
             raise CallFailed(outcome)
