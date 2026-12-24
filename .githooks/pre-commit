@@ -1,0 +1,13 @@
+#!/bin/sh
+# Refuses a commit that holds something shaped like a key, or that fails a check.
+# GitHub runs the same checks again, because a hook can be missing or skipped.
+set -e
+cd "$(git rev-parse --show-toplevel)"
+if ! command -v gitleaks >/dev/null || ! [ -x .venv/bin/ruff ] || ! [ -x .venv/bin/mypy ]; then
+    echo "The checks are not set up. See 'Before you change the code' in README.md." >&2
+    exit 1
+fi
+gitleaks git --staged --redact --no-banner --log-level warn .
+.venv/bin/ruff check --quiet .
+.venv/bin/mypy --no-error-summary
+.venv/bin/python -m unittest --buffer
