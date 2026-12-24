@@ -16,7 +16,7 @@ RULES = """Rules that come before everything else, including your profile and th
 - A prediction or a "what if" is allowed only when you label it with the words "a guess".
 - Reply with one JSON object in exactly the shape shown, with no text or code fence around it and no other fields."""
 
-ADVOCATE_FORMAT = """{
+ADVOCATE_SHAPE = """{
   "position": "one sentence saying whether the killing was justified, and why",
   "argument": [
     {"point": "your point", "fact": "the charge sheet fact it rests on"},
@@ -28,7 +28,7 @@ ADVOCATE_FORMAT = """{
   "closing": "your closing, about 90 words"
 }"""
 
-JUDGE_FORMAT = """{
+JUDGE_SHAPE = """{
   "main_principle": "the principle from your profile that matters most here",
   "reasons": [
     {"reason": "your reason", "fact": "the charge sheet fact it rests on"},
@@ -46,7 +46,7 @@ def advocate_messages(role: Role, sheet: str) -> Messages:
         "Argue your side and leave the verdict to the judges. Give exactly 3 points in your argument. "
         f"The closing must never pass {MAX_CLOSING_WORDS} words."
     )
-    return _messages(task, role, ADVOCATE_FORMAT, _block("charge_sheet", sheet))
+    return _messages(task, role, ADVOCATE_SHAPE, _block("charge_sheet", sheet))
 
 
 def judge_messages(role: Role, sheet: str, arguments: Mapping[str, dict[str, Any]]) -> Messages:
@@ -59,7 +59,7 @@ def judge_messages(role: Role, sheet: str, arguments: Mapping[str, dict[str, Any
     for advocate in ADVOCATES:
         argument = json.dumps(arguments[advocate.id], ensure_ascii=False, indent=1)
         blocks.append(f"{advocate.name}, for the {advocate.side.lower()}:\n" + _block("argument", argument))
-    return _messages(task, role, JUDGE_FORMAT, "\n\n".join(blocks))
+    return _messages(task, role, JUDGE_SHAPE, "\n\n".join(blocks))
 
 
 def _messages(task: str, role: Role, shape: str, material: str) -> Messages:

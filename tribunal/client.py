@@ -7,7 +7,7 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from typing import Any
 
-from tribunal.outputs import InvalidOutput
+from tribunal.outputs import Format, InvalidOutput
 from tribunal.prompts import Messages
 from tribunal.settings import Settings
 
@@ -19,6 +19,7 @@ class Request:
     messages: Messages
     max_tokens: int
     timeout: float
+    format: Format
 
 
 @dataclass(frozen=True)
@@ -26,7 +27,7 @@ class Reply:
     text: str
     prompt_tokens: int
     completion_tokens: int
-    cost: float
+    cost: float | None  # None when the provider did not say
 
 
 @dataclass(frozen=True)
@@ -40,6 +41,10 @@ class CallRecord:
     latency: float
     outcome: str
     time: str
+
+
+class ProviderError(Exception):
+    """The provider gave no usable reply. The message must be safe to log and show."""
 
 
 class CallFailed(Exception):
@@ -87,25 +92,29 @@ class ModelClient:
         self._log = log
 
     def call(
-        self, role_id: str, model: str, messages: Messages, attempt: int, parse: Callable[[str], dict[str, Any]]
+        self, role_id: str, model: str, messages: Messages, attempt: int, output_format: Format
     ) -> dict[str, Any]:
         """Make one call and return its checked output, or raise CallFailed."""
-        request = Request(role_id, model, messages, self.settings.max_reply_tokens, self.settings.call_timeout_seconds)
+        request = Request(
+            role_id, model, messages, self.settings.max_reply_tokens, self.settings.call_timeout_seconds, output_format
+        )
         largest = self._largest_cost(request)
         self._budget.reserve(largest)
         reply, output, outcome = None, None, "ok"
         started = time.monotonic()
         try:
             reply = self._provider(request)
-            output = parse(reply.text)
+            output = output_format.parse(reply.text)
         except InvalidOutput as error:
             outcome = f"wrong format: {error}"
         except TimeoutError:
             outcome = "the model took too long"
+        except ProviderError as error:
+            outcome = str(error)
         except Exception as error:  # noqa: BLE001 - any provider fault is a failed call
             # Only the kind of error is kept: its message could hold a key.
             outcome = f"the model could not be reached ({type(error).__name__})"
-        cost = reply.cost if reply else largest
+        cost = reply.cost if reply and reply.cost is not None else largest
         self._budget.settle(largest, cost)
         self._log(CallRecord(
             role_id=role_id, attempt=attempt, model=model,

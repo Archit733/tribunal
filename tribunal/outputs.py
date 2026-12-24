@@ -5,12 +5,23 @@ filled in, because a corrected verdict would look like a real one.
 """
 
 import json
+from collections.abc import Callable
+from dataclasses import dataclass
 from typing import Any
 
 VERDICTS = ("JUSTIFIED", "NOT JUSTIFIED")
 ARGUMENT_POINTS = 3
 MIN_REASONS = 2
 MAX_CLOSING_WORDS = 120
+
+
+@dataclass(frozen=True)
+class Format:
+    """One kind of output: the shape the model is asked for, and the check its reply must pass."""
+
+    name: str
+    schema: dict[str, Any]
+    parse: Callable[[str], dict[str, Any]]
 
 
 class InvalidOutput(ValueError):
@@ -88,3 +99,27 @@ def _require_items(value: Any, where: str, names: tuple[str, ...]) -> list[Any]:
     for number, item in enumerate(value, start=1):
         _require_text_object(item, f"{where} {number}", names)
     return value
+
+
+def _object(**parts: dict[str, Any]) -> dict[str, Any]:
+    return {"type": "object", "properties": parts, "required": list(parts), "additionalProperties": False}
+
+
+_TEXT = {"type": "string"}
+
+# The schema helps the model answer in the right shape. The parse functions above still decide.
+ADVOCATE_FORMAT = Format("advocate_argument", _object(
+    position=_TEXT,
+    argument={"type": "array", "items": _object(point=_TEXT, fact=_TEXT)},
+    strongest_point_against=_object(point=_TEXT, answer=_TEXT),
+    doubt=_TEXT,
+    closing=_TEXT,
+), parse_advocate)
+
+JUDGE_FORMAT = Format("judge_ruling", _object(
+    main_principle=_TEXT,
+    reasons={"type": "array", "items": _object(reason=_TEXT, fact=_TEXT)},
+    strongest_objection=_object(objection=_TEXT, answer=_TEXT),
+    doubt=_TEXT,
+    verdict={"type": "string", "enum": list(VERDICTS)},
+), parse_judge)

@@ -6,7 +6,7 @@ from dataclasses import dataclass, replace
 from typing import Any
 
 from tribunal.client import CallFailed, LimitReached, ModelClient
-from tribunal.outputs import parse_advocate, parse_judge
+from tribunal.outputs import ADVOCATE_FORMAT, JUDGE_FORMAT, Format
 from tribunal.prompts import Messages, advocate_messages, judge_messages
 from tribunal.roles import ADVOCATES, JUDGES, Role
 
@@ -64,14 +64,14 @@ def retry_judge(result: RunResult, role_id: str, client: ModelClient) -> RunResu
 
 
 def _ask_advocate(role: Role, sheet: str, client: ModelClient) -> Outcome:
-    return _ask(role, client, client.settings.advocate_model, lambda: advocate_messages(role, sheet), parse_advocate)
+    return _ask(role, client, client.settings.advocate_model, lambda: advocate_messages(role, sheet), ADVOCATE_FORMAT)
 
 
 def _ask_judge(role: Role, result: RunResult, client: ModelClient) -> Outcome:
     # Only the arguments are taken from the result, never its rulings.
     arguments = {role_id: outcome.output for role_id, outcome in result.arguments.items() if outcome.output}
     return _ask(
-        role, client, client.settings.judge_model, lambda: judge_messages(role, result.sheet, arguments), parse_judge
+        role, client, client.settings.judge_model, lambda: judge_messages(role, result.sheet, arguments), JUDGE_FORMAT
     )
 
 
@@ -80,12 +80,12 @@ def _ask(
     client: ModelClient,
     model: str,
     build: Callable[[], Messages],
-    parse: Callable[[str], dict[str, Any]],
+    output_format: Format,
 ) -> Outcome:
     reason = ""
     for attempt in range(1, ATTEMPTS + 1):
         try:
-            return Outcome(output=client.call(role.id, model, build(), attempt, parse))
+            return Outcome(output=client.call(role.id, model, build(), attempt, output_format))
         except LimitReached as error:
             return Outcome(reason=f"{reason}; then {error}" if reason else str(error))
         except CallFailed as error:
