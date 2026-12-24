@@ -63,4 +63,4 @@ Do not keep adjusting the prompts to get a preferred verdict. Test whether stron
 
 ## Owner's decision
 
-Pending review.
+**Approved on 24 December 2026.** The owner told the agent to push this turn and do one run with Claude Sonnet 5.5 as the judges, with the prompts unchanged.
