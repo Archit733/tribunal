@@ -12,7 +12,8 @@ It is made for ethics students who want to see how different principles handle t
 |---|---|
 | Official charge sheet and the seven agent profiles | Done |
 | Checks that refuse any advocate or judge reply in the wrong format | Done |
-| Running the seven agents | Not built yet |
+| Running the seven agents in order, kept apart, with retries and a cost limit | Done, tested with stand-in replies only |
+| Connection to real AI models | Not built yet |
 | Web pages, saved runs and the deployed app | Not built yet |
 
 There is no application to start yet. What you can run now is the test suite.

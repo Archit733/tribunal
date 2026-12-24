@@ -1,6 +1,6 @@
 # The Tribunal: specification
 
-**Version:** 1.0, approved by the owner · **Date:** 21 December 2026 · **Owner:** Archit Bhatia
+**Version:** 1.1, approved by the owner · **Date:** 21 December 2026 · **Owner:** Archit Bhatia
 **Status:** a hypothesis. It is revised after every build turn; changes are listed in section 11.
 
 ## 1. Goal and reason
@@ -195,7 +195,7 @@ The six checklists are committed with a short comparison of quality, cost and ti
 
 **Checkpoint, 22 December 2026, 12:00 (India time):** this specification, the context file, and the public repository with its first build turns.
 
-**Final, 24 December 2026, 23:59:** the public repository with tests, README and audit trail; the deployed app with at least one example run; the six evaluation runs with checklists and comparison.
+**Final, 29 December 2026:** the public repository with tests, README and audit trail; the deployed app with at least one example run; the six evaluation runs with checklists and comparison.
 
 **Audit trail:** for each build turn, one record linking the part of this specification it serves, the instruction given to Claude Code, the commits, the checks run and what the owner decided.
 
@@ -204,3 +204,4 @@ The six checklists are committed with a short comparison of quality, cost and ti
 | 0.1 | 21 Dec 2026 | First draft | Start of the project |
 | 0.2 | 21 Dec 2026 | Claude Code is the coding agent; `CLAUDE.md` is the main context file | Owner's decision; the teacher told the owner to use Claude Code |
 | 1.0 | 21 Dec 2026 | Approved, with no change to the requirements | The owner has read it |
+| 1.1 | 24 Dec 2026 | Final deadline moved from 24 to 29 December | The owner reported the new date |
