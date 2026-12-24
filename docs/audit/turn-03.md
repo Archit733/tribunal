@@ -61,4 +61,4 @@ Improve the prompts for points 1 to 5, then run again. This run stays in the rep
 
 ## Owner's decision
 
-Pending review.
+**Approved on 24 December 2026.** After discussing the faults and their likely causes, the owner told the agent to push this turn, fix the prompts and do one more run with the same model.
