@@ -42,6 +42,8 @@ This spends a little OpenRouter credit: the first run cost under one cent. A run
 python3 -m tribunal my-run.json
 ```
 
+To give the judges a stronger model, add `--judges anthropic/claude-sonnet-5.5`.
+
 The four arguments, three rulings and the cost of every call are saved in `my-run.json`.
 
 ## Find your way around
