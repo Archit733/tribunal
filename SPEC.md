@@ -1,6 +1,6 @@
 # The Tribunal: specification
 
-**Version:** 1.1, approved by the owner · **Date:** 21 December 2026 · **Owner:** Archit Bhatia
+**Version:** 1.2, approved by the owner · **Date:** 24 December 2026 · **Owner:** Archit Bhatia
 **Status:** a hypothesis. It is revised after every build turn; changes are listed in section 11.
 
 ## 1. Goal and reason
@@ -130,9 +130,10 @@ Each can be checked by someone other than the builder.
 |---|---|---|
 | Advocates | `anthropic/claude-haiku-5.5` | `anthropic/claude-haiku-5.5` |
 | Judges | `anthropic/claude-haiku-5.5` | `anthropic/claude-sonnet-5.5` |
-| Estimated cost of a run | about $0.02 | about $0.15 to $0.20 |
+| Measured cost of a run | $0.0129 | $0.1253 |
+| Measured time of a run | 32.5 s | 40.5 s |
 
-OpenRouter list prices on 21 December 2026, per million tokens in / out: Haiku 5.5 $0.10 / $0.50, Sonnet 5.5 $2 / $10. The run costs are estimates; replace them with measured figures after the first runs.
+OpenRouter list prices on 21 December 2026, per million tokens in / out: Haiku 5.5 $0.10 / $0.50, Sonnet 5.5 $2 / $10. The measured figures come from one run of each kind on 24 December 2026 (`docs/runs/second-real-run.json` and `third-real-run.json`), so other runs will differ.
 
 | Limit | Starting value |
 |---|---|
@@ -155,7 +156,7 @@ Limits are settings. The per-run limit is checked before each call, using that c
 
 ## 8. Validation
 
-**Automated tests** are written from this document, before the code they check, and use fake model replies, so they cost nothing. They run on every push. No change is merged while one fails.
+**Automated tests** are written from this document, before the code they check, and use fake model replies, so they cost nothing. They run on every push, with a linter, a type checker and a scan of the whole history for keys. Work is done on a branch, and GitHub refuses to merge it into `main` while a check fails.
 
 **Evaluation by the owner.** Six complete runs on the official sheet: three with the checkpoint models and three with the final models. For every ruling the owner marks pass or fail, with a note:
 
@@ -195,7 +196,7 @@ The six checklists are committed with a short comparison of quality, cost and ti
 
 **Checkpoint, 22 December 2026, 12:00 (India time):** this specification, the context file, and the public repository with its first build turns.
 
-**Final, 29 December 2026:** the public repository with tests, README and audit trail; the deployed app with at least one example run; the six evaluation runs with checklists and comparison.
+**Final, 29 December 2026 at 23:55:** the public repository with tests, README and audit trail; the deployed app with at least one example run; the six evaluation runs with checklists and comparison.
 
 **Audit trail:** for each build turn, one record linking the part of this specification it serves, the instruction given to Claude Code, the commits, the checks run and what the owner decided.
 
@@ -205,3 +206,4 @@ The six checklists are committed with a short comparison of quality, cost and ti
 | 0.2 | 21 Dec 2026 | Claude Code is the coding agent; `CLAUDE.md` is the main context file | Owner's decision; the teacher told the owner to use Claude Code |
 | 1.0 | 21 Dec 2026 | Approved, with no change to the requirements | The owner has read it |
 | 1.1 | 24 Dec 2026 | Final deadline moved from 24 to 29 December | The owner reported the new date |
+| 1.2 | 24 Dec 2026 | Measured cost and time replace the estimates; checks enforced before a merge; exact final deadline | The first real runs, and the slides of sessions 5 to 9 |
