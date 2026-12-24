@@ -49,4 +49,10 @@ No model was called and nothing was spent. How real models behave with these pro
 
 ## Owner's decision
 
-Pending review.
+**Approved on 24 December 2026.** The owner approved the turn and told the agent to recheck it before pushing. The recheck found:
+
+- All 49 tests pass, all 13 faults are caught, and 30 repeats of the suite show no failures.
+- No keys or passwords are in the repository, and `.env` is ignored by Git.
+- The tests used very short arguments, so the cost limit was worked out again with arguments of realistic length. With Sonnet as the judges, a run on the official sheet reserves at most about $0.34 of the $0.40 limit. An edited sheet of 12,000 characters reserves about $0.39.
+
+**Known limitation.** If judge calls time out, each counts at its largest cost, about $0.11, so a retry may be refused and the run left Incomplete. Review the limit once real runs give measured costs.
