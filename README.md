@@ -12,11 +12,11 @@ It is made for ethics students who want to see how different principles handle t
 |---|---|
 | Official charge sheet and the seven agent profiles | Done |
 | Checks that refuse any advocate or judge reply in the wrong format | Done |
-| Running the seven agents in order, kept apart, with retries and a cost limit | Done, tested with stand-in replies only |
-| Connection to real AI models | Not built yet |
+| Running the seven agents in order, kept apart, with retries and a cost limit | Done |
+| Connection to real AI models through OpenRouter | Done, with [one real run](docs/runs/first-real-run.json) so far |
 | Web pages, saved runs and the deployed app | Not built yet |
 
-There is no application to start yet. What you can run now is the test suite.
+There is no web application to start yet. You can run the tests, or run the case once from the command line.
 
 ## Run the tests
 
@@ -30,6 +30,20 @@ python3 -m unittest
 
 The last line should read `OK`. The same tests run on GitHub after every push.
 
+## Run the case with real models
+
+This spends a little OpenRouter credit: the first run cost under one cent. A run cannot pass $0.40.
+
+1. Create a key at [openrouter.ai](https://openrouter.ai), with a credit limit on it.
+2. Put it in a file named `.env` in this folder, as `OPENROUTER_API_KEY=your-key`. Git ignores this file.
+3. Run:
+
+```bash
+python3 -m tribunal my-run.json
+```
+
+The four arguments, three rulings and the cost of every call are saved in `my-run.json`.
+
 ## Find your way around
 
 | Where | What it holds |
@@ -38,6 +52,7 @@ The last line should read `OK`. The same tests run on GitHub after every push.
 | [`CLAUDE.md`](CLAUDE.md) | The rules the coding agent, Claude Code, must follow |
 | [`docs/audit/`](docs/audit/) | One record per build turn: the instruction, the commits, the checks and the owner's decision |
 | [`LESSONS.md`](LESSONS.md) | Rules added when the agent has to be corrected |
+| [`docs/runs/`](docs/runs/) | Saved real runs, exactly as the models returned them |
 | [`case/`](case/) | The charge sheet and the seven profiles |
 | [`tribunal/`](tribunal/) | The application code |
 | [`tests/`](tests/) | Tests written from the specification |

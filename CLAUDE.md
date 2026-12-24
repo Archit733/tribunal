@@ -54,8 +54,9 @@ If a second attempt at the same fault fails, stop. Describe the fault and what y
 ## Commands
 
 - Run all tests: `python3 -m unittest`
+- Run the official case once with real models: `python3 -m tribunal FILE`. It spends credit, so ask the owner first. The key is read from `.env`, which must never be printed.
 
-There is no app to start yet. Add each new command here in the turn that creates it.
+There is no web app to start yet. Add each new command here in the turn that creates it.
 
 ## Lessons
 
