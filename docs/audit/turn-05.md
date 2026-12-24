@@ -54,4 +54,4 @@ The agent suggests settling on this setup and these prompts, and reporting the r
 
 ## Owner's decision
 
-Pending review.
+**Approved on 24 December 2026.** Asked to approve this turn, the push and the plan for turn 6, the owner told the agent to check the course website and go ahead if the plan meets the project's conditions. The site was signed out, so the agent checked its public page, the project rules it had read on 21 December and the slides of sessions 5 to 9.
