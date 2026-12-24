@@ -40,6 +40,7 @@ If a second attempt at the same fault fails, stop. Describe the fault and what y
 ## Commits and the audit trail
 
 - The working state is committed before every agent run.
+- Work on a branch, never on `main`. GitHub accepts a change to `main` only through a pull request whose checks pass, because a rule held by a tool survives a late night. Never skip the hook with `--no-verify`.
 - One commit holds one change. Its message says what changed and why.
 - Each build turn has a record in `docs/audit/`, named `turn-NN.md`: spec sections served, the instruction given, the plan, the commits, the checks run with results, and what the owner decided. Never record a check that was not run.
 
@@ -53,7 +54,10 @@ If a second attempt at the same fault fails, stop. Describe the fault and what y
 
 ## Commands
 
+- Set up the checks once per clone: `python3 -m venv .venv && .venv/bin/pip install -r requirements-dev.txt`, `brew install gitleaks`, `git config core.hooksPath .githooks`
 - Run all tests: `python3 -m unittest`
+- Run every check, as the commit hook does: `.githooks/pre-commit`
+- Have a finished branch reviewed: `/review-turn`. The reviewer reads and reports but cannot edit; the owner decides what to act on.
 - Run the official case once with real models: `python3 -m tribunal FILE`. It spends credit, so ask the owner first. The key is read from `.env`, which must never be printed.
 
 There is no web app to start yet. Add each new command here in the turn that creates it.

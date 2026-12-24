@@ -30,6 +30,19 @@ python3 -m unittest
 
 The last line should read `OK`. The same tests run on GitHub after every push.
 
+## Before you change the code
+
+Every commit is checked for leaked keys, careless patterns, wrong types and failing tests. Set this up once:
+
+```bash
+python3 -m venv .venv
+.venv/bin/pip install -r requirements-dev.txt
+brew install gitleaks
+git config core.hooksPath .githooks
+```
+
+Work on a branch and open a pull request. GitHub runs the same checks and refuses the merge if one fails.
+
 ## Run the case with real models
 
 This spends a little OpenRouter credit: the first run cost under one cent. A run cannot pass $0.40.
@@ -54,6 +67,7 @@ The four arguments, three rulings and the cost of every call are saved in `my-ru
 | [`CLAUDE.md`](CLAUDE.md) | The rules the coding agent, Claude Code, must follow |
 | [`docs/audit/`](docs/audit/) | One record per build turn: the instruction, the commits, the checks and the owner's decision |
 | [`LESSONS.md`](LESSONS.md) | Rules added when the agent has to be corrected |
+| [`.claude/`](.claude/) | A reviewer agent that reads a finished branch and reports, but cannot edit |
 | [`docs/runs/`](docs/runs/) | Saved real runs, exactly as the models returned them |
 | [`case/`](case/) | The charge sheet and the seven profiles |
 | [`tribunal/`](tribunal/) | The application code |
