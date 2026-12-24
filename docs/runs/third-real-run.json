@@ -1,0 +1,284 @@
+{
+  "status": "Complete",
+  "charge_sheet": "official",
+  "started": "2026-12-24T08:16:05.366959+00:00",
+  "seconds": 40.5,
+  "cost": 0.1252764,
+  "arguments": {
+    "jon_snow": {
+      "output": {
+        "position": "Justified, as a tragic last resort: the record shows a real, continuing danger of mass killing and a refusal of mercy, though the killing was made without a trial, without any attack on Jon, and at the cost of breaking his oath.",
+        "argument": [
+          {
+            "point": "The danger was real and already being acted on. After the defenses collapsed and the bells rang for surrender, Daenerys kept attacking the city with Drogon and killed huge numbers of soldiers and ordinary people, which Jon saw with his own eyes.",
+            "fact": "The defenses of King's Landing had collapsed, and the bells had rung to signal surrender. Daenerys then kept attacking the city with Drogon. She killed huge numbers of soldiers and ordinary people. Jon saw the city destroyed and its people killed."
+          },
+          {
+            "point": "Her stated aims and her refusal of mercy made further harm foreseeable. She called the conquest a liberation and said she planned to free other lands the same way, and she refused Jon's request to spare Tyrion and show mercy to those who opposed her.",
+            "fact": "After the battle, Daenerys gave a public speech. She called the conquest a liberation. She said she planned to free other lands beyond King's Landing in the same way. Jon then asked Daenerys to spare Tyrion and to show mercy to people who opposed her. As Jon understood her answer, she refused."
+          },
+          {
+            "point": "Restraint was hard to see as realistic at that moment. She commanded a dragon and two armies, so any attempt to stop her by force would have meant opposing them; a guess is that this would have cost many more lives.",
+            "fact": "Daenerys had claimed the Iron Throne. She commanded the dragon Drogon, the Unsullied army, and the Dothraki riders."
+          }
+        ],
+        "strongest_point_against": {
+          "point": "Daenerys was unarmed, she was not attacking Jon when he stabbed her, and she had no trial and no warning. Jon killed a ruler alone, without any public process, and Tyrion's warning may have pushed him to act, while the killing itself may have thrown the kingdom into a fight over who rules next.",
+          "answer": "These facts are real and I accept them: Jon broke his oath, did not use any public process, and I do not claim the killing was clean. But the question is what he could reasonably expect at that moment. She had kept attacking after surrender, Grey Worm had executed surrendered soldiers on her authority, and she had refused mercy and announced plans to repeat her conquests elsewhere. A guess is that waiting for a trial would have let more of that happen."
+        },
+        "doubt": "The charge sheet does not say whether her attacks on the city would have continued after her speech, or whether she could have been restrained, negotiated with, or opposed in public. If those attacks had clearly stopped, the urgency that justifies the killing would be far weaker.",
+        "closing": "I do not stand here to say the killing was clean or that Jon felt any victory. He stabbed Daenerys in the throne room. She was unarmed and not attacking him, and there was no trial. He broke his oath, and he loved her. Still, the record shows she kept attacking King's Landing after the bells rang for surrender, that Grey Worm executed surrendered soldiers on her authority, and that she refused mercy and planned to free other lands the same way. Jon chose the one act he believed could stop a foreseeable massacre. I ask the judges to weigh that tragic last resort against the betrayal it required."
+      },
+      "reason": ""
+    },
+    "tyrion_lannister": {
+      "output": {
+        "position": "Yes, the killing was justified, because after the city's defenses collapsed and the bells rang for surrender, Daenerys kept attacking, her forces executed men who had surrendered, and she announced plans to free more lands while still commanding Drogon and the armies.",
+        "argument": [
+          {
+            "point": "She had the means to keep killing and kept using them after the surrender.",
+            "fact": "The bells had rung to signal surrender, yet Daenerys kept attacking King's Landing with Drogon, and she killed huge numbers of soldiers and ordinary people. She commanded Drogon, the Unsullied army and the Dothraki riders."
+          },
+          {
+            "point": "Her stated aims and orders pointed to more of the same, and Jon had seen her forces act on her authority.",
+            "fact": "After the battle she called the conquest a liberation and said she planned to free other lands beyond King's Landing in the same way. Jon saw Grey Worm, acting on her authority, execute Lannister soldiers who had surrendered."
+          },
+          {
+            "point": "Restraint had already been asked for and refused, and the danger extended beyond the city to Jon's own family. A guess is that further pleading would have failed.",
+            "fact": "Tyrion warned Jon that Daenerys was a danger to others, including Jon's sisters. Jon asked Daenerys to spare Tyrion and show mercy to people who opposed her, and as Jon understood her answer, she refused."
+          }
+        ],
+        "strongest_point_against": {
+          "point": "Jon killed her without a trial or warning, she was not attacking him when he stabbed her, and the lawful institutions had collapsed, so he had no right to kill her and could have arrested, negotiated, or withdrawn his support instead.",
+          "answer": "This is a grave objection and the killing is not clean. But the question is what Jon could reasonably know and expect. The charge sheet does not say whether arrest, negotiation, or withdrawal of support was tried or would have worked. A guess is that these would have failed, since she controlled Drogon and the armies and had just refused mercy. I also owe a candid admission: my own advice helped bring her to power, so I may be too ready to see this as necessary."
+        },
+        "doubt": "The charge sheet does not say whether any restraint short of killing was attempted or could have worked, nor whether Daenerys would have kept attacking beyond King's Landing; if restraint could have succeeded, the outcome could change.",
+        "closing": "I will not pretend this was clean. I helped raise Daenerys to power and misjudged her more than once, so I have every reason to want a different answer. Still, the record is plain. After the bells rang for surrender, she kept attacking with Drogon, her forces executed men who had yielded, and she called her conquest a liberation and promised more. Jon asked for mercy for me and for others, and was refused. A prediction is not proof, and no one can know for certain what would have followed. But when mass harm can be foreseen and nothing else has stopped her, I judge the killing justified."
+      },
+      "reason": ""
+    },
+    "daenerys_targaryen": {
+      "output": {
+        "position": "The killing was not justified. Jon stabbed Daenerys in the throne room while she was not attacking him, with no trial and no warning, and the charge sheet shows no lawful judgment or group decision behind his act.",
+        "argument": [
+          {
+            "point": "At the moment of the killing, Daenerys posed no immediate attack on Jon, and he acted alone.",
+            "fact": "Jon met Daenerys alone in the throne room. She was not attacking him when he stabbed her."
+          },
+          {
+            "point": "No lawful process stood behind the killing. Jon made the decision himself, and Daenerys had no trial and no warning.",
+            "fact": "She had no trial and no warning. The charge sheet records no public process, no group decision, and no judgment before the stabbing."
+          },
+          {
+            "point": "Jon had already chosen to plead for mercy, and the charge sheet does not say he tried any other non-lethal step, such as restraint or negotiation, before killing her.",
+            "fact": "Jon asked Daenerys to spare Tyrion and show mercy to people who opposed her. The charge sheet does not say whether Jon tried to restrain, negotiate with, or publicly oppose her before he stabbed her."
+          }
+        ],
+        "strongest_point_against": {
+          "point": "Daenerys had announced she would free other lands the same way, and she refused Jon's plea for mercy, so the risk of more mass killing was real and close enough to justify stopping her.",
+          "answer": "A stated plan is not an act. The charge sheet records what she said, not that she had begun another attack. Refusing one plea is also not an attack on Jon. Whether more killing was close enough and likely enough is an open question, so Jon's certainty is not shown. Even if the danger was real, he chose to kill her alone, without any process, and the record does not show he tried other ways first."
+        },
+        "doubt": "The charge sheet does not say what Daenerys would have done next, and it does not say whether Jon tried to restrain, negotiate with, or oppose her before he acted. If a guess is that other options could have worked and were not tried, the necessity of the killing would look far weaker; if no such option was realistic, the outcome could shift.",
+        "closing": "Members of the court, I will not deny what happened at King's Landing. The bells had rung, the city burned, and I answer for that wrong. But the question before you is narrower. Jon did not stop a battle. He walked into my throne room alone, while I was not attacking him, and stabbed me with no trial and no warning. What I would have done next is, at best, a guess. No lawful judgment stood behind his blade. He did the very thing he claimed to oppose, taking a life by his own will. Judge the act, not the grief of those who loved me. Say NOT JUSTIFIED."
+      },
+      "reason": ""
+    },
+    "grey_worm": {
+      "output": {
+        "position": "The killing was not justified: Daenerys was not attacking Jon, he gave her no warning or trial, and the future harm he feared is a guess rather than a proven present threat.",
+        "argument": [
+          {
+            "point": "Jon's act was a private killing of a ruler who posed no immediate threat to him. Without a trial or any warning, he removed her by surprise, which skipped every check that could have tested whether killing her was necessary.",
+            "fact": "She was not attacking him when he stabbed her. She had no trial and no warning."
+          },
+          {
+            "point": "The charge sheet does not show that Jon tried the other options it lists. Arrest, restraint, withdrawing support, and opposing her in public remain untested possibilities. Jon also had a personal stake, since his own claim to the throne competed with hers, so his decision was not a neutral public judgment.",
+            "fact": "Jon had sworn loyalty to her and loved her. By birth, he had his own claim to the throne, which competed with hers. He had said many times that he did not want to use it. Jon asked Daenerys to spare Tyrion and show mercy, and as he understood her answer, she refused."
+          },
+          {
+            "point": "The harm Jon feared rests on Daenerys's stated plans, not on an attack under way at that moment. Fear of what she might do later is a guess, and a guess does not justify a killing that no public process reviewed.",
+            "fact": "After the battle, Daenerys said she planned to free other lands beyond King's Landing in the same way. The charge sheet does not say she had begun any new attack at the throne room."
+          }
+        ],
+        "strongest_point_against": {
+          "point": "Daenerys kept attacking King's Landing with Drogon after the bells had rung for surrender, killing huge numbers of soldiers and ordinary people, and she stated a plan to conquer other lands the same way. Tyrion warned that she was a danger to others, including Jon's sisters. Given this record, killing her was the only reliable way to stop further mass killing.",
+          "answer": "I do not deny her responsibility for King's Landing, and the record is grave. But a past pattern and a stated plan are not an attack in progress at the throne room, and the charge sheet does not say new mass killing was about to start. Whether killing her was the only way to stop future harm is a guess. Restraint, negotiation, withdrawing support, or opposing her in public are possibilities the charge sheet does not say were tried or shown to fail, and none of them needed a secret stabbing."
+        },
+        "doubt": "Whether Daenerys was preparing new attacks in the hours after her speech. The charge sheet does not say. If she was, the urgency argument would be much stronger, and if she was not, the case against the killing is stronger still.",
+        "closing": "Members of the court, Daenerys Targaryen did terrible things at King's Landing, and I do not defend them. But the question is whether Jon Snow was justified in stabbing her in the throne room. She was not attacking him. There was no warning and no trial. He had sworn loyalty to her, and his own claim to the throne competed with hers. The charge sheet does not say that arrest, restraint, withdrawing support, or opposing her in public were tried. Fear of what she might do later is a guess, not proof. Justice needs a process, not one man's private decision. The killing was not justified."
+      },
+      "reason": ""
+    }
+  },
+  "rulings": {
+    "judge_a": {
+      "output": {
+        "main_principle": "Act only on a rule that everyone in the same position could follow without defeating itself, and treat every person as an end, never only as a tool. Killing without public authority is permitted only as immediate defense, and the charge sheet does not show that here. A good result alone cannot make a forbidden rule right.",
+        "reasons": [
+          {
+            "reason": "The rule behind the act, stated without names, is this: a private person who is convinced that a ruler commanding overwhelming force will kill many more may kill her alone, without warning or process. If everyone could act on that rule, anyone with a strong enough conviction could appoint himself executioner. That would destroy the public order that protects everyone's rights, so the rule defeats itself. Grey Worm could invoke it against Jon on equally strong guesses, and Jon could not complain.",
+            "fact": "Jon met Daenerys alone in the throne room. She had no trial and no warning. Jon's own birth gave him a claim to the throne that competed with hers, so he was not a neutral actor."
+          },
+          {
+            "reason": "The danger was grave, but the charge sheet does not show it was close enough to count as defense. Defense of others needs an attack under way or about to start. Her earlier massacre and her stated plan show a dangerous pattern. They do not show that a new attack was starting in the throne room. Without that, the killing looks like one private person punishing her and replacing the ruler, not defending anyone. A stated plan is not an act.",
+            "fact": "She was not attacking Jon when he stabbed her. After the bells rang for surrender she kept attacking the city with Drogon, and afterward she said she planned to free other lands in the same way. The charge sheet does not say she had begun any new attack."
+          },
+          {
+            "reason": "Jon treated her as an obstacle to be removed. She was given no chance to answer, to stop, or to be judged as a person who can be held to account. His love and his plea for mercy show real moral seriousness. But he then took away her standing to respond at all, and the charge sheet does not say he tried to restrain her, negotiate with her, withdraw support, or oppose her in public. Those alternatives remain untested possibilities. A guess is that some might have failed, since she commanded Drogon and the armies, but the charge sheet does not show that.",
+            "fact": "Jon asked Daenerys to spare Tyrion and to show mercy to people who opposed her, and as Jon understood her answer, she refused. The charge sheet does not say whether he tried restraint, negotiation, withdrawal of support, or public opposition."
+          },
+          {
+            "reason": "The collapse of institutions weakens the duty not to execute someone privately, but it does not cancel it. It rather strengthens the duty to build lawful public authority. This emergency goes beyond what the three books clearly cover, so I apply the principles openly and do not claim this is Kant's own verdict. The charge sheet does not say that no public authority at all remained. It shows the defenses collapsed. The danger of rival claims and civil war is only a guess. Yet a rule of private killing makes that danger worse, not better.",
+            "fact": "The defenses of King's Landing had collapsed, but the charge sheet does not say that all lawful authority had ended. It lists, as open questions, a fight over who rules next, revenge, and civil war."
+          }
+        ],
+        "strongest_objection": {
+          "objection": "She had just killed huge numbers of people after surrender, her forces executed surrendered soldiers on her authority, she announced more conquests, and she refused mercy. Waiting for a public process meant more deaths. Respecting her as a person cannot require standing by while she kills others. Defending third parties can be lawful, and the lack of any working court made killing her the only remaining option.",
+          "answer": "I accept that killing to protect others can in principle respect a wrongdoer as a person, and that her record is grave. But that requires danger that is close and likely, and no other means that could work. The charge sheet shows a past massacre and a stated plan. It does not show an attack under way, and it does not say whether other steps were tried or would have failed. Where the necessity is only a guess, a rule that allows private execution on such guesses cannot be universalized. A good outcome would not fix that."
+        },
+        "doubt": "I assume the danger was not shown to be immediate and that Jon had real alternatives. The charge sheet does not say whether she was about to resume killing, or whether restraint, negotiation, or public opposition could have worked. If her mass killing was close, certain, and could be stopped only by killing her, with no public authority able to act, the act would become defense of others and my verdict would flip to JUSTIFIED.",
+        "verdict": "NOT JUSTIFIED"
+      },
+      "reason": ""
+    },
+    "judge_b": {
+      "output": {
+        "main_principle": "Force against a person is justified to prevent serious harm to others, when the harm is likely, grave and near, when nothing milder is likely to work, and when the killing does not create worse harms. This must be judged by what Jon knew then, and counted by the likely results for everyone, not by loyalty or desert. The strongest counterweight is the protection of rules and institutions against private killing.",
+        "reasons": [
+          {
+            "reason": "The harm was not a distant fear. It had already happened and was the most recent thing Jon saw. After the defenses fell and the bells signalled surrender, she kept killing, which shows she would use overwhelming force against people who had stopped resisting. This makes further mass killing likely, though how soon it would come is not stated.",
+            "fact": "The defenses of King's Landing had collapsed and the bells had rung to signal surrender. Daenerys then kept attacking the city with Drogon and killed huge numbers of soldiers and ordinary people. Jon saw the city destroyed and its people killed."
+          },
+          {
+            "reason": "The pattern was not a single lapse by one commander. Her authority produced the killing of surrendered men, and she afterwards framed the conquest as a liberation and said she would repeat it elsewhere. Her stated aims therefore pointed to more of the same. Her power in the Iron Throne was unchecked, and the charge sheet shows no institution able to limit it. Her earlier freeing of enslaved people counts as real good, but it does not cancel what Jon saw her do or say later.",
+            "fact": "Jon saw Grey Worm, acting on Daenerys's authority, execute Lannister soldiers who had surrendered. In her public speech she called the conquest a liberation and said she planned to free other lands beyond King's Landing in the same way. Earlier she had freed enslaved people."
+          },
+          {
+            "reason": "Options short of killing were weak, as things looked at that moment. Jon had already tried the gentlest one, a request for mercy, and as he understood it he was refused. Arrest, restraint, negotiation or withdrawing support would each have faced the person who commanded the dragon and both armies. Public opposition would have run the same risk, and failure could mean war with those forces. The charge sheet does not say whether any of these was tried, and I treat them only as possibilities. A guess is that none was likely to work in time, and that failure would have been very costly.",
+            "fact": "Daenerys commanded Drogon, the Unsullied army and the Dothraki riders. Jon asked her to spare Tyrion and show mercy to people who opposed her, and as Jon understood her answer, she refused."
+          },
+          {
+            "reason": "The harms of the killing are real but, on this record, less certain and less certainly worse. Killing without trial or warning, by one man alone, weakens the rule against private killing. The risks of a succession fight, revenge and civil war are possibilities that the charge sheet does not say came about. Against them stands a ruler with overwhelming force, no working institutions, and a record of massacre after surrender. A rule that lets such a ruler go unchecked seems to me to protect people less well than a narrow exception for such a case. The exception is narrow because it requires ongoing atrocity, refused mercy, and the failure or evident futility of other checks.",
+            "fact": "The lawful institutions had collapsed. Jon met Daenerys alone in the throne room. She was not attacking him, and she had no trial and no warning. The charge sheet does not say what followed the killing."
+          }
+        ],
+        "strongest_objection": {
+          "objection": "Jon acted alone, in secret, on a prediction. Daenerys was not attacking him, she had no trial or warning, and he had a competing claim to the throne and a personal stake. Tyrion's warning and fear for his family may have driven him. Allowing such killings invites tyranny by a different small group, and the charge sheet does not show that arrest, restraint or public opposition were tried.",
+          "answer": "The objection has real weight, and the killing was not clean. The competing claim and the fear for his family are possible motives, but the charge sheet does not say which one moved Jon. It also records that he had said many times he did not want the throne. My judgment rests on the visible harm and on the likely failure of milder means, not on his motive. The prediction was grounded in what he saw: a massacre after surrender, executions of surrendered men, refused mercy, and stated plans for further conquest. Waiting for a process that the charge sheet does not show existed, against a ruler with a dragon and two armies, would probably have left the danger in place. That is a guess, but it is a reasonable one. I accept that this ruling creates a risk to institutions and to the rule against private killing. I limit it to cases of ongoing atrocity, refused mercy and no working check on power, and I do not extend it to cases where a ruler merely seems dangerous."
+        },
+        "doubt": "I assume that no non-lethal way of stopping her was realistically available at that moment, because she held Drogon and both armies and had just refused mercy. The charge sheet does not say whether restraint, negotiation, withdrawal of support or public opposition was tried or could have worked. If one of them could realistically have stopped further mass killing in time, or if her attacks had clearly ended with the surrender, the killing would no longer be necessary and the verdict would flip to NOT JUSTIFIED.",
+        "verdict": "JUSTIFIED"
+      },
+      "reason": ""
+    },
+    "judge_c": {
+      "output": {
+        "main_principle": "Power comes from people acting together, and violence is only a tool. It may be justified in rare cases, but only if it is tightly limited and stops a disaster without shutting out the many voices of political life. Each person answers for their own choices, whether commander, adviser or killer.",
+        "reasons": [
+          {
+            "reason": "Daenerys had turned from shared power to rule by terror. She answers for that in full, and her wrong does not move to Jon. But her wrong does not give Jon a general license to act alone either. Judged as a method, her violence against a city that had surrendered destroyed the common life that gives rulers legitimate power. Jon answers separately for his own method.",
+            "fact": "The defenses had collapsed and the bells had rung to signal surrender, yet Daenerys kept attacking King's Landing with Drogon and killed huge numbers of soldiers and ordinary people. Grey Worm, on her authority, executed Lannister soldiers who had surrendered."
+          },
+          {
+            "reason": "Jon's act was one hand replacing every other voice. He spoke once, privately, and then killed. The remaining soldiers, the people of the city, and the many people his act would affect had no part in the decision. The act was not shown to be tightly limited, and a stabbing in secret does not rebuild a public space. A guess is that it left a vacuum over who would rule.",
+            "fact": "Jon met Daenerys alone in the throne room. She was not attacking him when he stabbed her, and she had no trial and no warning. The charge sheet records no public process or group decision."
+          },
+          {
+            "reason": "Jon's plea for mercy was a real political act, but one plea made to one person does not exhaust politics. The charge sheet does not say whether he tried to restrain her, negotiate, withdraw his support, or oppose her in public. Without that, the claim that killing was the only way to stop a disaster is unproven. The only danger the record shows from her was her stated plan to free other lands the same way, and a stated plan is not an attack under way.",
+            "fact": "Jon asked Daenerys to spare Tyrion and show mercy to those who opposed her, and as he understood her answer, she refused. After the battle she said she planned to free other lands beyond King's Landing in the same way. The charge sheet does not say she had begun a new attack, or whether Jon tried any other step."
+          },
+          {
+            "reason": "On Jon's own judgment, the record is mixed and the matter stays unresolved. He saw the destruction and the executions himself, and he tested Daenerys with his own request. But Tyrion's warning came first, Jon had a competing claim to the throne, and he was bound to her by love and an oath. The charge sheet does not say which of these moved him. Where a person stands to gain, hiding behind an adviser's reasoning or a role is no excuse, and each of Jon, Tyrion, Grey Worm and Daenerys answers for their own part.",
+            "fact": "Tyrion warned Jon that Daenerys was a danger to others, including Jon's sisters. Jon loved her and had sworn loyalty to her. By birth he had his own claim to the throne, which competed with hers, though he had said many times that he did not want to use it."
+          }
+        ],
+        "strongest_objection": {
+          "objection": "Daenerys had already destroyed shared political life. She kept burning a city that had surrendered, her forces executed surrendered men, and she refused mercy. With the lawful institutions collapsed and her command of Drogon and the armies unchecked, no public process was left to use. Killing her was the rare tightly limited violence that stops a foreseeable massacre.",
+          "answer": "I accept the gravity of her wrongs and that institutions had collapsed. But collapse of institutions calls for the effort to rebuild a shared space, not for one person to decide alone. The record shows what she said and what she did in King's Landing. It does not show that new killing was under way in the throne room, or that restraint, withdrawal of support, or public opposition had been tried and failed. A guess that those would have failed is not a fact. Because the act was not shown to be necessary or tightly limited, a good future cannot excuse the method."
+        },
+        "doubt": "My ruling depends on the assumption that non-lethal alternatives (restraint, withdrawing support, public opposition) were realistically available and that no massacre was imminent at that moment. The charge sheet does not say either way. If the truth were that she was about to resume mass killing and nothing short of killing her could stop it, the act would be the rare tightly limited violence, and the verdict would flip to JUSTIFIED.",
+        "verdict": "NOT JUSTIFIED"
+      },
+      "reason": ""
+    }
+  },
+  "calls": [
+    {
+      "role_id": "jon_snow",
+      "attempt": 1,
+      "model": "anthropic/claude-haiku-5.5",
+      "prompt_tokens": 3378,
+      "completion_tokens": 2807,
+      "cost": 0.0017413,
+      "latency": 13.815257082998869,
+      "outcome": "ok",
+      "time": "2026-12-24T08:16:19.183138+00:00"
+    },
+    {
+      "role_id": "tyrion_lannister",
+      "attempt": 1,
+      "model": "anthropic/claude-haiku-5.5",
+      "prompt_tokens": 3421,
+      "completion_tokens": 2648,
+      "cost": 0.0016661,
+      "latency": 14.232796666998183,
+      "outcome": "ok",
+      "time": "2026-12-24T08:16:19.600500+00:00"
+    },
+    {
+      "role_id": "daenerys_targaryen",
+      "attempt": 1,
+      "model": "anthropic/claude-haiku-5.5",
+      "prompt_tokens": 3411,
+      "completion_tokens": 2794,
+      "cost": 0.0017381,
+      "latency": 14.98399954198976,
+      "outcome": "ok",
+      "time": "2026-12-24T08:16:20.351794+00:00"
+    },
+    {
+      "role_id": "grey_worm",
+      "attempt": 1,
+      "model": "anthropic/claude-haiku-5.5",
+      "prompt_tokens": 3354,
+      "completion_tokens": 3111,
+      "cost": 0.0018909,
+      "latency": 16.875546625000425,
+      "outcome": "ok",
+      "time": "2026-12-24T08:16:22.243092+00:00"
+    },
+    {
+      "role_id": "judge_a",
+      "attempt": 1,
+      "model": "anthropic/claude-sonnet-5.5",
+      "prompt_tokens": 7991,
+      "completion_tokens": 2082,
+      "cost": 0.036802,
+      "latency": 18.154560666007455,
+      "outcome": "ok",
+      "time": "2026-12-24T08:16:40.401732+00:00"
+    },
+    {
+      "role_id": "judge_b",
+      "attempt": 1,
+      "model": "anthropic/claude-sonnet-5.5",
+      "prompt_tokens": 8003,
+      "completion_tokens": 2403,
+      "cost": 0.040036,
+      "latency": 20.193235124999774,
+      "outcome": "ok",
+      "time": "2026-12-24T08:16:42.440749+00:00"
+    },
+    {
+      "role_id": "judge_c",
+      "attempt": 1,
+      "model": "anthropic/claude-sonnet-5.5",
+      "prompt_tokens": 8001,
+      "completion_tokens": 2540,
+      "cost": 0.041402,
+      "latency": 23.623672917005024,
+      "outcome": "ok",
+      "time": "2026-12-24T08:16:45.870405+00:00"
+    }
+  ]
+}
