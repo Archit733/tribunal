@@ -7,7 +7,7 @@ import dataclasses
 import unittest
 
 from tests.fakes import FakeProvider, judge_reply
-from tribunal.client import Budget, ModelClient
+from tribunal.client import Budget, LimitReached, ModelClient
 from tribunal.roles import ADVOCATES, JUDGES, official_sheet
 from tribunal.settings import Settings
 from tribunal.workflow import COMPLETE, FAILED, INCOMPLETE, retry_judge, run_tribunal
@@ -158,6 +158,14 @@ class CostLimits(WorkflowTest):
             self.assertEqual(self.provider.sent_to(judge), [])
             self.assertIn("cost limit", result.rulings[judge].reason)
         self.assertEqual(result.status, INCOMPLETE)
+
+    def test_calls_side_by_side_cannot_pass_the_limit_together(self):
+        budget = Budget(1.0)
+        budget.reserve(0.6)
+        with self.assertRaises(LimitReached):
+            budget.reserve(0.6)
+        budget.settle(0.6, 0.1)
+        budget.reserve(0.6)
 
     def test_user_retry_respects_the_limit(self):
         result = self.start({"judge_b": ["", ""]})
