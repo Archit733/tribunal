@@ -47,4 +47,9 @@ All are for development only; the app does not need them. Each was checked again
 
 ## Owner's decision
 
-Pending review.
+**Approved on 25 December 2026,** with the four lessons. The owner told the agent to recheck the turn, then approve and merge it. The recheck found nothing to fix:
+
+- In a fresh copy from GitHub, the README's setup steps work and every check passes.
+- All six bad commits are still refused.
+- Of 19 faults put into copies of the code, 18 were caught. The other, "leak provider message", was harmless as written, as in turn 3: it read the message after the connection had closed. A version that really leaks was caught.
+- GitHub's rule on `main` is active and applies to the owner too.
