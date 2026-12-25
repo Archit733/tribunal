@@ -16,7 +16,7 @@ from unittest import mock
 
 from tribunal.client import Budget, CallFailed, ModelClient, ProviderError, Request
 from tribunal.openrouter import OpenRouter, read_key
-from tribunal.outputs import ADVOCATE_FORMAT, JUDGE_FORMAT, VERDICTS
+from tribunal.outputs import ADVOCATE_FORMAT, JUDGE_FORMAT
 from tribunal.settings import Settings
 
 KEY = "sk-test-not-a-real-key"
@@ -169,7 +169,7 @@ class TheFormats(unittest.TestCase):
                 self.assertIs(part["additionalProperties"], False)
 
     def test_the_judge_may_only_answer_with_an_allowed_verdict(self):
-        self.assertEqual(JUDGE_FORMAT.schema["properties"]["verdict"]["enum"], list(VERDICTS))
+        self.assertEqual(JUDGE_FORMAT.schema["properties"]["verdict"]["enum"], ["JUSTIFIED", "NOT JUSTIFIED"])
 
 
 if __name__ == "__main__":

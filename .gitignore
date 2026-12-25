@@ -6,7 +6,11 @@
 # Python
 __pycache__/
 .venv/
-.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# The diff handed to the reviewer
+.review/
 
 # macOS
 .DS_Store

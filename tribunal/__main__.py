@@ -4,7 +4,7 @@ import argparse
 import json
 import sys
 from dataclasses import asdict
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 from tribunal.client import Budget, CallRecord, ModelClient
@@ -27,9 +27,9 @@ def main(arguments: list[str]) -> None:
     settings = Settings(judge_model=chosen.judges)
     log: list[CallRecord] = []
     client = ModelClient(OpenRouter(read_key(Path(".env"))), settings, Budget(settings.run_cost_limit), log.append)
-    started = datetime.now(timezone.utc)
+    started = datetime.now(UTC)
     result = run_tribunal(official_sheet(), client, _show)
-    finished = datetime.now(timezone.utc)
+    finished = datetime.now(UTC)
 
     path.write_text(json.dumps({
         "status": result.status, "charge_sheet": "official",

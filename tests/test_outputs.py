@@ -95,7 +95,7 @@ class JudgeOutput(Checks):
     def test_any_other_verdict_is_refused(self):
         near_misses = [
             "PARTLY JUSTIFIED", "partly justified", "justified", "Not Justified", "JUSTIFIED.",
-            " JUSTIFIED", "NOT  JUSTIFIED", "UNJUSTIFIED", "JUSTIFIED or NOT JUSTIFIED",
+            "MAYBE", " JUSTIFIED", "NOT  JUSTIFIED", "UNJUSTIFIED", "JUSTIFIED or NOT JUSTIFIED",
             "The act was JUSTIFIED", "UNDECIDED", "", None, True, ["JUSTIFIED"],
         ]
         for verdict in near_misses:

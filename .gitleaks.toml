@@ -1,0 +1,9 @@
+# The standard rules, plus OpenRouter keys, which they miss when the key stands on its own.
+[extend]
+useDefault = true
+
+[[rules]]
+id = "openrouter-key"
+description = "OpenRouter key"
+regex = '''sk-or-[A-Za-z0-9-]*[A-Za-z0-9]{20,}'''
+keywords = ["sk-or-"]

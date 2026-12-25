@@ -1,0 +1,16 @@
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+# E/W/F/I: errors and imports. B: likely bugs. S: security patterns. UP: current syntax.
+select = ["E", "W", "F", "I", "B", "S", "UP"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S"] # Tests use made-up keys and local stub servers.
+"tribunal/prompts.py" = ["E501"] # One rule per line, exactly as the models receive it.
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+files = ["tribunal"]

@@ -30,7 +30,7 @@ class InvalidOutput(ValueError):
 
 def parse_advocate(reply: str) -> dict[str, Any]:
     """Return the advocate's output, or raise InvalidOutput."""
-    output = _load(reply)
+    output: dict[str, Any] = _load(reply)
     _require_fields(output, "reply", ("position", "argument", "strongest_point_against", "doubt", "closing"))
     _require_text(output, "reply", ("position", "doubt", "closing"))
     points = _require_items(output["argument"], "argument", ("point", "fact"))
@@ -45,7 +45,7 @@ def parse_advocate(reply: str) -> dict[str, Any]:
 
 def parse_judge(reply: str) -> dict[str, Any]:
     """Return the judge's ruling, or raise InvalidOutput."""
-    ruling = _load(reply)
+    ruling: dict[str, Any] = _load(reply)
     _require_fields(ruling, "reply", ("verdict", "main_principle", "reasons", "strongest_objection", "doubt"))
     if ruling["verdict"] not in VERDICTS:
         raise InvalidOutput("verdict is not exactly JUSTIFIED or NOT JUSTIFIED")

@@ -49,10 +49,11 @@ class OpenRouter:
 
     def _send(self, body: bytes, timeout: float) -> bytes:
         headers = {"Authorization": f"Bearer {self._key}", "Content-Type": "application/json"}
-        http_request = urllib.request.Request(self._url, body, headers)
+        # S310 warns about addresses that others can choose. This one is set in code, never by a user.
+        http_request = urllib.request.Request(self._url, body, headers)  # noqa: S310
         deadline = time.monotonic() + timeout
         try:
-            with urllib.request.urlopen(http_request, timeout=timeout) as response:
+            with urllib.request.urlopen(http_request, timeout=timeout) as response:  # noqa: S310
                 parts = []
                 # OpenRouter sends blanks while a model works, so a limit on silence alone would never end.
                 while part := response.read1(65536):
