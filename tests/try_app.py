@@ -1,10 +1,13 @@
 """Try the web app for free: python3 -m tests.try_app
 
-The replies are stand-ins, not real arguments. Everything is thrown away when you stop it with Ctrl+C.
+The replies are stand-ins, not real arguments. Everything is thrown away when you stop it with Ctrl+C
+or close the terminal.
 """
 
 import json
 import random
+import signal
+import sys
 import time
 
 import uvicorn
@@ -35,6 +38,8 @@ class Pretend(FakeProvider):
 
 
 def main():
+    # A closing terminal would otherwise end the app at once and leave its database running.
+    signal.signal(signal.SIGHUP, lambda *_: sys.exit(0))
     store = Store(database_url())
     store.create_tables()
     add_example(store, "docs/runs/third-real-run.json")
