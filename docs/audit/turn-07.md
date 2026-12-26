@@ -19,6 +19,7 @@ The owner replied "Approve turn 7" to a plan for the database, the start page, t
 - `5f237e7` Count a call that was turned away as free, so a short outage cannot use up a run's limit
 - `b915fc5` Fix the reviewer's faults: stuck runs, unknown models, hidden rulings, cookie and log
 - `1eed43a` Fix the version of every package, so each build gets what was tested
+- `3aba021` Give the app an ice-and-fire look with original artwork; both verdicts keep one colour
 
 **On the order of the tests.** The tests were written before the web app, but the history does not show it. The gate from turn 6 refuses a commit with failing tests, so they could only be committed after the code.
 
@@ -81,4 +82,4 @@ After trying the app, the owner asked for a *Game of Thrones* theme that stays s
 
 ## Owner's decision
 
-Pending review.
+**Approved on 26 December 2026.** The owner tried the app, asked for the new look, and then replied: "Yes happy with it. Approve and merge."
