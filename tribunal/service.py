@@ -17,6 +17,9 @@ from tribunal.workflow import INCOMPLETE, RunResult, retry_judge, run_tribunal
 
 log = logging.getLogger(__name__)
 
+# Seconds between attempts to save a run's final status, because the database may be away for a while.
+FINISH_DELAYS = (1, 5, 15, 60, 300)
+
 
 class Refused(Exception):
     """A check failed and nothing was spent. The message is safe to show."""
@@ -93,11 +96,13 @@ class Tribunal:
             started = self.store.start_retry(run_id, role_id, self.settings)
         except OverTotalLimit:
             raise self._over_total() from None
-        run = self.store.run(run_id)
-        if not started or run is None:
+        if not started:
             raise Refused("Only a judge that failed can be asked again.", 400)
 
         def work() -> str:
+            run = self.store.run(run_id)
+            if run is None:
+                raise LookupError("the run is gone")
             settings = replace(self.settings, judge_model=run.judge_model, run_cost_limit=run.cost_limit)
             spent = sum(record.cost for record in self.store.calls(run_id))
             result = retry_judge(_result(run), role_id, self._client(run_id, settings, spent))
@@ -118,18 +123,25 @@ class Tribunal:
     def _in_background(self, run_id: str, work: Callable[[], str], if_broken: str) -> None:
         def run() -> None:
             try:
-                try:
-                    status = work()
-                except Exception:
-                    log.exception("run stopped by a fault in the app or the database")
-                    status = if_broken
-                self.store.finish(run_id, status)
-            finally:
-                self._working.discard(threading.current_thread())
+                status = work()
+            except Exception:
+                log.exception("run stopped by a fault in the app or the database")
+                status = if_broken
+            self._finish(run_id, status)
+            self._working.discard(threading.current_thread())
 
         thread = threading.Thread(target=run, name="tribunal-run")
         self._working.add(thread)
         thread.start()
+
+    def _finish(self, run_id: str, status: str) -> None:
+        for delay in FINISH_DELAYS:
+            try:
+                return self.store.finish(run_id, status)
+            except Exception:
+                log.exception("the final status could not be saved; trying again in %s seconds", delay)
+                time.sleep(delay)
+        log.error("the final status was not saved; the next restart marks the run as interrupted")
 
     @staticmethod
     def _over_total() -> Refused:

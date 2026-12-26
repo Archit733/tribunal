@@ -49,7 +49,9 @@
 {% set outcome = outcomes.get(judge.id) %}
 <article class="ruling">
 <h2>{{ judge.name }} <small>{{ judge.side }}</small></h2>
-{% if outcome and outcome.output %}
+{% if run.retrying == judge.id %}
+<p>This judge is being asked again.</p>
+{% elif outcome and outcome.output %}
 {% set ruling = outcome.output %}
 <h3>Main principle</h3>
 <p>{{ ruling.main_principle }}</p>

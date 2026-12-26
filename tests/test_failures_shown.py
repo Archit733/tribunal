@@ -2,11 +2,12 @@
 
 import threading
 import unittest
+from dataclasses import replace
 from unittest import mock
 
 import psycopg
 
-from tests.browser import CODE, WebTest
+from tests.browser import CODE, Browser, WebTest
 from tests.database import database_url
 from tests.fakes import FakeProvider
 from tribunal.service import Refused, Tribunal
@@ -45,6 +46,18 @@ class Failures(WebTest):
         broken = mock.patch.object(self.store, "save_outcome", side_effect=psycopg.OperationalError)
         with broken, self.assertLogs("tribunal.service"):
             path = self.finished_run()
+        self.assertIn("Interrupted", self.visitor.get(path).text)
+
+    def test_a_run_is_not_left_running_when_the_database_is_away_for_a_while(self):
+        away = [psycopg.OperationalError()] * 3
+        finish = mock.patch.object(self.store, "finish", side_effect=[*away, mock.DEFAULT], wraps=self.store.finish)
+        with (
+            mock.patch.object(self.store, "save_outcome", side_effect=psycopg.OperationalError),
+            mock.patch("tribunal.service.FINISH_DELAYS", (0, 0, 0, 0)),
+            finish as asked, self.assertLogs("tribunal.service"),
+        ):
+            path = self.finished_run()
+        self.assertEqual(asked.call_count, 4)
         self.assertIn("Interrupted", self.visitor.get(path).text)
 
 
@@ -103,6 +116,33 @@ class Retrying(WebTest):
         self.tribunal.wait()
         self.assertEqual(results.count("asked"), 1)
         self.assertEqual(len(self.provider.requests), 1)
+
+    def test_a_retry_counts_towards_the_total_limit(self):
+        self.tribunal.settings = replace(self.settings, total_cost_limit=0.30)
+        page = self.retry()
+        self.assertEqual(page.status, 429)
+        self.assertIn("total", page.text)
+        self.assertEqual(self.provider.requests, [])
+        self.assertIn("Incomplete", self.visitor.get(self.path).text)
+
+    def test_a_fault_at_the_start_of_a_retry_does_not_leave_the_run_running(self):
+        with mock.patch.object(self.store, "calls", side_effect=psycopg.OperationalError):
+            with self.assertLogs("tribunal.service"):
+                self.retry()
+        self.assertIn("Incomplete", self.visitor.get(self.path).text)
+
+    def test_the_other_rulings_stay_open_while_one_judge_is_asked_again(self):
+        go = threading.Event()
+        self.addCleanup(go.set)
+        self.provider.script["judge_b"] = []
+        answer = self.provider._good
+        self.provider._good = lambda role_id: go.wait(10) and answer(role_id)
+        self.visitor.post(f"{self.path}/judges/judge_b/retry", code=CODE)
+        page = self.visitor.get(self.path)
+        self.assertEqual(page.body.count('class="verdict"'), 2)
+        self.assertIn("being asked again", page.text)
+        self.assertNotIn("Ask this judge again", page.text)
+        self.assertNotIn("MARK-", Browser(self.port).get(self.path).body)
 
     def test_a_restart_during_a_retry_keeps_the_failure(self):
         with mock.patch.object(Tribunal, "_in_background"):

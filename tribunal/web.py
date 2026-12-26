@@ -24,6 +24,7 @@ from tribunal.workflow import FAILED, INCOMPLETE
 HERE = Path(__file__).parent
 MAX_BODY_BYTES = 200_000  # a sheet of 12,000 characters fits even when every one takes 12 bytes
 MAX_REASON = 300
+LOCAL = ("127.0.0.1", "localhost")
 YEAR = 365 * 24 * 3600
 HEADERS = {
     "Content-Security-Policy": (
@@ -64,7 +65,8 @@ def create_app(tribunal: Tribunal) -> FastAPI:
         return message(request, "There is no such page or run.", 404)
 
     def find(run_id: str) -> StoredRun:
-        run = tribunal.store.run(run_id)
+        # Postgres cannot even look for a text that holds a zero byte.
+        run = None if "\0" in run_id else tribunal.store.run(run_id)
         if run is None:
             raise HTTPException(404)
         return run
@@ -73,7 +75,8 @@ def create_app(tribunal: Tribunal) -> FastAPI:
         request: Request, run: StoredRun, reader: str, error: str = "", reason: str = "", status: int = 200
     ) -> Response:
         reading = tribunal.store.reading(run.id, reader) if reader else None
-        open_now = reading is not None and run.status != RUNNING
+        # While one judge is asked again, the finished rulings stay open.
+        open_now = reading is not None and (run.status != RUNNING or run.retrying is not None)
         return pages.TemplateResponse(request, "run.html", {
             "run": run, "states": role_states(run), "reading": reading, "error": error, "reason": reason,
             "problem": problem(run),
@@ -132,7 +135,8 @@ def create_app(tribunal: Tribunal) -> FastAPI:
         tribunal.store.save_reading(run_id, reader, Reading(verdict, reason))
         response = RedirectResponse(f"/runs/{run_id}", 303)
         response.set_cookie(
-            "reader", reader, max_age=YEAR, httponly=True, samesite="lax", secure=request.url.scheme == "https")
+            "reader", reader, max_age=YEAR, httponly=True, samesite="lax",
+            secure=request.url.hostname not in LOCAL)  # A public host serves HTTPS; this computer does not.
         return response
 
     @app.post("/runs/{run_id}/judges/{role_id}/retry")
@@ -171,7 +175,7 @@ def problem(run: StoredRun) -> str:
     return {
         FAILED: "Failed. An advocate gave no usable argument. No judge was called, so there are no verdicts.",
         INCOMPLETE: "Incomplete. At least one judge gave no ruling.",
-        INTERRUPTED: "Interrupted. The server stopped during this run, so it was never finished.",
+        INTERRUPTED: "Interrupted. The server or its database stopped during this run, so it was never finished.",
     }.get(run.status, "")
 
 

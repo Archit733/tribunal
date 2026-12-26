@@ -119,7 +119,7 @@ class Safety(WebTest):
         self.assertEqual(len(self.provider.requests), 8)
 
     def test_an_unknown_run_is_not_found(self):
-        for path in ("/runs/nothing", "/runs/nothing/progress", "/runs/nothing/cost"):
+        for path in ("/runs/nothing", "/runs/nothing/progress", "/runs/nothing/cost", "/runs/%00"):
             self.assertEqual(self.visitor.get(path).status, 404)
         self.assertEqual(self.visitor.post("/runs/nothing/verdict", verdict="JUSTIFIED", reason="r").status, 404)
 
@@ -132,6 +132,13 @@ class Safety(WebTest):
         headers = self.visitor.get(first).headers
         self.assertEqual(headers["Referrer-Policy"], "no-referrer")
         self.assertIn("default-src 'none'", headers["Content-Security-Policy"])
+
+    def test_the_cookie_travels_only_encrypted_on_a_public_address(self):
+        path = self.finished_run()
+        for host, secure in (("tribunal.example.com", True), ("127.0.0.1:8000", False)):
+            page = Browser(self.port, host).post(f"{path}/verdict", verdict="JUSTIFIED", reason="r")
+            self.assertEqual("Secure" in page.headers["Set-Cookie"], secure)
+            self.assertIn("HttpOnly", page.headers["Set-Cookie"])
 
     def test_every_page_says_what_it_is_not(self):
         path = self.finished_run()

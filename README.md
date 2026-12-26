@@ -81,6 +81,8 @@ Put two more lines in `.env`: `DATABASE_URL`, the address of a Postgres database
 .venv/bin/python -m tribunal.server
 ```
 
+Three optional settings are read from the environment: `JUDGE_MODEL`, `HOST` and `PORT`.
+
 The judges use Claude Sonnet 5.5, so a run costs about $0.13. The app allows 5 runs a day and $5 in total.
 
 ## Find your way around

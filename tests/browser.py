@@ -61,8 +61,9 @@ class Page:
 class Browser:
     """One visitor, with their own cookies. It does not follow redirects by itself."""
 
-    def __init__(self, port):
+    def __init__(self, port, host="127.0.0.1"):
         self.port = port
+        self.host = host
         self.cookies = {}
 
     def get(self, path):
@@ -72,7 +73,9 @@ class Browser:
         return self._send("POST", path, urllib.parse.urlencode(fields))
 
     def _send(self, method, path, body=None):
-        headers = {"Cookie": "; ".join(f"{name}={value}" for name, value in self.cookies.items())}
+        headers = {
+            "Host": self.host, "Cookie": "; ".join(f"{name}={value}" for name, value in self.cookies.items()),
+        }
         if body is not None:
             headers["Content-Type"] = "application/x-www-form-urlencoded"
         connection = http.client.HTTPConnection("127.0.0.1", self.port, timeout=10)
