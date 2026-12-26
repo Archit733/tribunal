@@ -1,5 +1,6 @@
 """The seven roles and the case files behind them."""
 
+import hashlib
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -32,3 +33,9 @@ JUDGES = (
 
 def official_sheet() -> str:
     return (CASE / "charge_sheet.md").read_text(encoding="utf-8")
+
+
+def case_version() -> str:
+    """A fingerprint of the official sheet and all profiles, so a run can say which wording it used."""
+    texts = [official_sheet(), *(role.profile() for role in ADVOCATES + JUDGES)]
+    return hashlib.sha256("\0".join(texts).encode()).hexdigest()[:12]
