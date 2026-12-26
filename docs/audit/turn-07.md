@@ -35,7 +35,7 @@ The owner replied "Approve turn 7" to a plan for the database, the start page, t
 | Linter, type checker and key scan | Clean |
 | Deliberate faults, first attempt | 27 of 30 caught. Tests were added for the other 3 |
 | Deliberate faults, after all fixes | 41 of 41 caught |
-| In a browser, with stand-in replies | A full run, a failed judge, a retry and the real example, on a wide screen. The example's page on a narrow one |
+| In a browser, with stand-in replies | A full run, a failed judge, a retry and the real example, on a wide screen. After the new look: the start page, a working run and the real example on a wide screen; the first two on a narrow one |
 | Real model calls | None. Nothing was spent |
 
 ## The reviewer's findings
@@ -63,6 +63,16 @@ The reviewer read the branch and the spec, without the author's reasons. It foun
 - A visitor's verdict belongs to one browser, through a random cookie, and cannot be changed once saved.
 - A run that is still working counts at its full $0.40 towards the $5 total.
 - Runs made from the command line are not in the database, so the app's total does not include them unless they are added as examples.
+
+## The look, added at the owner's request
+
+After trying the app, the owner asked for a *Game of Thrones* theme that stays simple and understandable. Only the appearance changed: ice on the left, fire on the right, a throne of blades under a dragon's wings, a city on the skyline, and parchment for long texts.
+
+- The artwork was drawn for this app as two small SVG files. Nothing was copied from the series.
+- Both verdicts have the same colour, and the three rulings keep equal size and weight, so the design hints at no answer (S4).
+- Text contrast was measured for ten colour pairs. The lowest is 5.6 to 1.
+- The moving snow stops for visitors who ask their device for less motion.
+- The security policy now allows images, but only from the app itself.
 
 ## Not done
 

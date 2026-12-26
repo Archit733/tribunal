@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "marks.html" import mark %}
 {% block title %}A run · The Tribunal{% endblock %}
 {% block head %}{% if run.status == "Running" %}<script src="/static/progress.js" defer></script>{% endif %}{% endblock %}
 {% block main %}
@@ -13,7 +14,7 @@
 <p id="news" role="status">This takes about a minute. You can leave this page and come back to its address.</p>
 <ul class="roles">
 {% for role in advocates + judges %}
-<li><span>{{ role.name }} <small>{{ role.side }}</small></span> <b data-role="{{ role.id }}" data-state="{{ states[role.id] }}">{{ states[role.id] }}</b></li>
+<li><span>{{ mark(role.id) }}{{ role.name }} <small>{{ role.side }}</small></span> <b data-role="{{ role.id }}" data-state="{{ states[role.id] }}">{{ states[role.id] }}</b></li>
 {% endfor %}
 </ul>
 <noscript><p><a href="/runs/{{ run.id }}">Refresh this page</a> to see how far they are.</p></noscript>
@@ -48,7 +49,7 @@
 {% for judge in judges %}
 {% set outcome = outcomes.get(judge.id) %}
 <article class="ruling">
-<h2>{{ judge.name }} <small>{{ judge.side }}</small></h2>
+{{ mark(judge.id) }}<h2>{{ judge.name }} <small>{{ judge.side }}</small></h2>
 {% if run.retrying == judge.id %}
 <p>This judge is being asked again.</p>
 {% elif outcome and outcome.output %}
@@ -86,8 +87,8 @@
 <h2>The four arguments</h2>
 {% for advocate in advocates %}
 {% set outcome = outcomes.get(advocate.id) %}
-<details>
-<summary>{{ advocate.name }} <small>{{ advocate.side }}</small>{% if not outcome or outcome.failed %} <b class="bad">{{ states[advocate.id] }}</b>{% endif %}</summary>
+<details class="{{ advocate.side|lower }}">
+<summary>{{ mark(advocate.id) }}{{ advocate.name }} <small>{{ advocate.side }}</small>{% if not outcome or outcome.failed %} <b class="bad">{{ states[advocate.id] }}</b>{% endif %}</summary>
 {% if outcome and outcome.output %}
 {% set argument = outcome.output %}
 <p><b>{{ argument.position }}</b></p>
