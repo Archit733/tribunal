@@ -10,4 +10,4 @@ fi
 gitleaks git --staged --redact --no-banner --log-level warn .
 .venv/bin/ruff check --quiet .
 .venv/bin/mypy --no-error-summary
-.venv/bin/python -m unittest --buffer
+REQUIRE_DATABASE_TESTS=1 .venv/bin/python -m unittest --buffer
