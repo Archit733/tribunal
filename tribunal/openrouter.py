@@ -1,31 +1,14 @@
 """Sends one request to OpenRouter. Only the model client uses it."""
 
 import json
-import os
 import time
 import urllib.error
 import urllib.request
-from pathlib import Path
 from typing import Any
 
 from tribunal.client import ProviderError, Reply, Request
 
 URL = "https://openrouter.ai/api/v1/chat/completions"
-KEY_NAME = "OPENROUTER_API_KEY"
-
-
-def read_key(env_file: Path) -> str:
-    """Take the key from the environment, or else from a local file that Git ignores."""
-    key = os.environ.get(KEY_NAME, "")
-    if not key and env_file.exists():
-        for line in env_file.read_text(encoding="utf-8").splitlines():
-            name, _, value = line.partition("=")
-            if name.strip() == KEY_NAME:
-                key = value
-    key = key.strip().strip("\"'").strip()
-    if not key:
-        raise SystemExit(f"{KEY_NAME} is missing. Set it in the environment or in {env_file.name}.")
-    return key
 
 
 class OpenRouter:

@@ -15,7 +15,8 @@ from pathlib import Path
 from unittest import mock
 
 from tribunal.client import Budget, CallFailed, ModelClient, ProviderError, Request
-from tribunal.openrouter import OpenRouter, read_key
+from tribunal.environment import read_secret
+from tribunal.openrouter import OpenRouter
 from tribunal.outputs import ADVOCATE_FORMAT, JUDGE_FORMAT
 from tribunal.settings import Settings
 
@@ -137,7 +138,7 @@ class TheKey(unittest.TestCase):
             path = Path(folder) / ".env"
             if text is not None:
                 path.write_text(text)
-            return read_key(path)
+            return read_secret("OPENROUTER_API_KEY", path)
 
     def test_spaces_and_quotes_around_the_key_are_ignored(self):
         for text in ("OPENROUTER_API_KEY=abc", "OPENROUTER_API_KEY= abc \n", 'X=1\nOPENROUTER_API_KEY="abc"\n'):

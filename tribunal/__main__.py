@@ -8,7 +8,8 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 from tribunal.client import Budget, CallRecord, ModelClient
-from tribunal.openrouter import OpenRouter, read_key
+from tribunal.environment import read_secret
+from tribunal.openrouter import OpenRouter
 from tribunal.roles import official_sheet
 from tribunal.settings import PRICES, Settings
 from tribunal.workflow import Outcome, run_tribunal
@@ -26,7 +27,8 @@ def main(arguments: list[str]) -> None:
 
     settings = Settings(judge_model=chosen.judges)
     log: list[CallRecord] = []
-    client = ModelClient(OpenRouter(read_key(Path(".env"))), settings, Budget(settings.run_cost_limit), log.append)
+    provider = OpenRouter(read_secret("OPENROUTER_API_KEY"))
+    client = ModelClient(provider, settings, Budget(settings.run_cost_limit), log.append)
     started = datetime.now(UTC)
     result = run_tribunal(official_sheet(), client, _show)
     finished = datetime.now(UTC)
