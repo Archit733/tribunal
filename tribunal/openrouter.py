@@ -6,9 +6,11 @@ import urllib.error
 import urllib.request
 from typing import Any
 
-from tribunal.client import ProviderError, Reply, Request
+from tribunal.client import ProviderError, Reply, Request, TurnedAway
 
 URL = "https://openrouter.ai/api/v1/chat/completions"
+# Answers that mean no model worked on the call. After any other error a model may have, so it is not counted as free.
+TURNED_AWAY = {400, 401, 402, 403, 404, 413, 422, 429, 503}
 
 
 class OpenRouter:
@@ -46,7 +48,8 @@ class OpenRouter:
                 return b"".join(parts)
         except urllib.error.HTTPError as error:
             error.close()
-            raise ProviderError(f"OpenRouter refused the call (status {error.code})") from None
+            kind = TurnedAway if error.code in TURNED_AWAY else ProviderError
+            raise kind(f"OpenRouter refused the call (status {error.code})") from None
         except urllib.error.URLError as error:
             if isinstance(error.reason, TimeoutError):
                 raise TimeoutError from None

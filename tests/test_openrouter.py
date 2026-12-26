@@ -122,6 +122,15 @@ class Connection(unittest.TestCase):
     def test_the_key_is_not_shown_when_the_connection_is_printed(self):
         self.assertNotIn(KEY, repr(OpenRouter(KEY)))
 
+    def test_a_call_that_was_turned_away_costs_nothing(self):
+        for status, free in ((402, True), (429, True), (503, True), (500, False), (504, False)):
+            Stub.status, Stub.wait, Stub.drip, Stub.seen, Stub.body = status, 0, 0, [], b""
+            log = []
+            client = ModelClient(OpenRouter(KEY, self.url), Settings(), Budget(1.0), log.append)
+            with self.subTest(status), self.assertRaises(CallFailed):
+                client.call("judge_a", Settings().judge_model, [{"role": "user", "content": "x"}], 1, JUDGE_FORMAT)
+            self.assertEqual(log[0].cost == 0, free)
+
     def test_the_client_counts_an_unknown_cost_at_its_largest(self):
         Stub.status, Stub.wait, Stub.drip, Stub.seen = 200, 0, 0, []
         Stub.body = json.dumps({"choices": [{"message": {"content": "not a ruling"}}]}).encode()
