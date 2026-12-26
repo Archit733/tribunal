@@ -15,7 +15,8 @@ from pathlib import Path
 from unittest import mock
 
 from tribunal.client import Budget, CallFailed, ModelClient, ProviderError, Request
-from tribunal.openrouter import OpenRouter, read_key
+from tribunal.environment import read_secret
+from tribunal.openrouter import OpenRouter
 from tribunal.outputs import ADVOCATE_FORMAT, JUDGE_FORMAT
 from tribunal.settings import Settings
 
@@ -121,6 +122,15 @@ class Connection(unittest.TestCase):
     def test_the_key_is_not_shown_when_the_connection_is_printed(self):
         self.assertNotIn(KEY, repr(OpenRouter(KEY)))
 
+    def test_a_call_that_was_turned_away_costs_nothing(self):
+        for status, free in ((402, True), (429, True), (503, True), (500, False), (504, False)):
+            Stub.status, Stub.wait, Stub.drip, Stub.seen, Stub.body = status, 0, 0, [], b""
+            log = []
+            client = ModelClient(OpenRouter(KEY, self.url), Settings(), Budget(1.0), log.append)
+            with self.subTest(status), self.assertRaises(CallFailed):
+                client.call("judge_a", Settings().judge_model, [{"role": "user", "content": "x"}], 1, JUDGE_FORMAT)
+            self.assertEqual(log[0].cost == 0, free)
+
     def test_the_client_counts_an_unknown_cost_at_its_largest(self):
         Stub.status, Stub.wait, Stub.drip, Stub.seen = 200, 0, 0, []
         Stub.body = json.dumps({"choices": [{"message": {"content": "not a ruling"}}]}).encode()
@@ -137,7 +147,7 @@ class TheKey(unittest.TestCase):
             path = Path(folder) / ".env"
             if text is not None:
                 path.write_text(text)
-            return read_key(path)
+            return read_secret("OPENROUTER_API_KEY", path)
 
     def test_spaces_and_quotes_around_the_key_are_ignored(self):
         for text in ("OPENROUTER_API_KEY=abc", "OPENROUTER_API_KEY= abc \n", 'X=1\nOPENROUTER_API_KEY="abc"\n'):

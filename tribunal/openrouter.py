@@ -1,31 +1,16 @@
 """Sends one request to OpenRouter. Only the model client uses it."""
 
 import json
-import os
 import time
 import urllib.error
 import urllib.request
-from pathlib import Path
 from typing import Any
 
-from tribunal.client import ProviderError, Reply, Request
+from tribunal.client import ProviderError, Reply, Request, TurnedAway
 
 URL = "https://openrouter.ai/api/v1/chat/completions"
-KEY_NAME = "OPENROUTER_API_KEY"
-
-
-def read_key(env_file: Path) -> str:
-    """Take the key from the environment, or else from a local file that Git ignores."""
-    key = os.environ.get(KEY_NAME, "")
-    if not key and env_file.exists():
-        for line in env_file.read_text(encoding="utf-8").splitlines():
-            name, _, value = line.partition("=")
-            if name.strip() == KEY_NAME:
-                key = value
-    key = key.strip().strip("\"'").strip()
-    if not key:
-        raise SystemExit(f"{KEY_NAME} is missing. Set it in the environment or in {env_file.name}.")
-    return key
+# Answers that mean no model worked on the call. After any other error a model may have, so it is not counted as free.
+TURNED_AWAY = {400, 401, 402, 403, 404, 413, 422, 429, 503}
 
 
 class OpenRouter:
@@ -63,7 +48,8 @@ class OpenRouter:
                 return b"".join(parts)
         except urllib.error.HTTPError as error:
             error.close()
-            raise ProviderError(f"OpenRouter refused the call (status {error.code})") from None
+            kind = TurnedAway if error.code in TURNED_AWAY else ProviderError
+            raise kind(f"OpenRouter refused the call (status {error.code})") from None
         except urllib.error.URLError as error:
             if isinstance(error.reason, TimeoutError):
                 raise TimeoutError from None

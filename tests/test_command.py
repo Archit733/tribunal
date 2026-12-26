@@ -22,7 +22,7 @@ class RunCommand(unittest.TestCase):
         with (
             tempfile.TemporaryDirectory() as folder,
             mock.patch.object(command, "OpenRouter", lambda key: self.provider),
-            mock.patch.object(command, "read_key", lambda path: "not-a-key"),
+            mock.patch.object(command, "read_secret", lambda name: "not-a-key"),
             contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()),
         ):
             path = Path(folder) / "run.json"

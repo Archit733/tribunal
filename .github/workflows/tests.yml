@@ -26,11 +26,13 @@ jobs:
           echo "${SHA256}  /tmp/gitleaks.tar.gz" | sha256sum --check
           tar -xzf /tmp/gitleaks.tar.gz -C /tmp gitleaks
           /tmp/gitleaks git --redact --no-banner .
-      - name: Install the linter and type checker
+      - name: Install the packages
         run: python -m pip install --quiet -r requirements-dev.txt
       - name: Lint
         run: ruff check .
       - name: Check types
         run: mypy
       - name: Run the tests
+        env:
+          REQUIRE_DATABASE_TESTS: 1 # The runner has Postgres. Without this, a missing one would only skip tests.
         run: python -m unittest -v

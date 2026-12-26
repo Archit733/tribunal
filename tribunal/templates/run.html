@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+{% from "marks.html" import mark %}
+{% block title %}A run · The Tribunal{% endblock %}
+{% block head %}{% if run.status == "Running" %}<script src="/static/progress.js" defer></script>{% endif %}{% endblock %}
+{% block main %}
+<h1>Was Jon Snow justified in killing Daenerys Targaryen?</h1>
+{% if run.edited %}<p class="label">Edited charge sheet</p>{% endif %}
+{% if problem %}<p class="problem">{{ problem }}</p>{% endif %}
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+
+{% if run.status == "Running" %}
+<section id="progress" data-address="/runs/{{ run.id }}/progress" data-decided="{{ "yes" if reading else "no" }}">
+<h2 id="stage">The agents are at work</h2>
+<p id="news" role="status">This takes about a minute. You can leave this page and come back to its address.</p>
+<ul class="roles">
+{% for role in advocates + judges %}
+<li><span>{{ mark(role.id) }}{{ role.name }} <small>{{ role.side }}</small></span> <b data-role="{{ role.id }}" data-state="{{ states[role.id] }}">{{ states[role.id] }}</b></li>
+{% endfor %}
+</ul>
+<noscript><p><a href="/runs/{{ run.id }}">Refresh this page</a> to see how far they are.</p></noscript>
+</section>
+{% endif %}
+
+{% if not reading %}
+<section class="decide">
+<h2>Your verdict comes first</h2>
+<p>Read the charge sheet below and decide for yourself. What the agents wrote opens once your verdict is saved, and you cannot change it afterwards.</p>
+<form method="post" action="/runs/{{ run.id }}/verdict">
+<fieldset>
+<legend>Was Jon justified?</legend>
+{% for verdict in verdicts %}
+<label class="option"><input type="radio" name="verdict" value="{{ verdict }}" required> {{ verdict }}</label>
+{% endfor %}
+</fieldset>
+<label for="reason">Your reason, in one line</label>
+<input id="reason" name="reason" maxlength="{{ max_reason }}" value="{{ reason }}" autocomplete="off" required>
+<button>Save my verdict</button>
+</form>
+</section>
+{% elif outcomes is none %}
+<section class="mine"><h2>Your verdict</h2><p class="verdict-mine">{{ reading.verdict }}</p><p>{{ reading.reason }}</p></section>
+{% endif %}
+
+{% if outcomes is not none %}
+<div class="results">
+<section class="mine"><h2>Your verdict</h2><p class="verdict-mine">{{ reading.verdict }}</p><p>{{ reading.reason }}</p></section>
+{% if run.status != "Failed" %}
+<div class="rulings">
+{% for judge in judges %}
+{% set outcome = outcomes.get(judge.id) %}
+<article class="ruling">
+{{ mark(judge.id) }}<h2>{{ judge.name }} <small>{{ judge.side }}</small></h2>
+{% if run.retrying == judge.id %}
+<p>This judge is being asked again.</p>
+{% elif outcome and outcome.output %}
+{% set ruling = outcome.output %}
+<h3>Main principle</h3>
+<p>{{ ruling.main_principle }}</p>
+<h3>Reasons</h3>
+<ol>{% for item in ruling.reasons %}<li>{{ item.reason }} <span class="fact">Fact: {{ item.fact }}</span></li>{% endfor %}</ol>
+<h3>Strongest objection</h3>
+<p>{{ ruling.strongest_objection.objection }}</p>
+<p><b>Answer:</b> {{ ruling.strongest_objection.answer }}</p>
+<h3>Doubt that could change the verdict</h3>
+<p>{{ ruling.doubt }}</p>
+<p class="verdict">{{ ruling.verdict }}</p>
+{% elif outcome %}
+<p class="problem">This judge failed: no ruling</p>
+<p>Reason: {{ outcome.reason }}</p>
+{% if run.status == "Incomplete" %}
+<form method="post" action="/runs/{{ run.id }}/judges/{{ judge.id }}/retry">
+<label for="code-{{ judge.id }}">Access code</label>
+<input id="code-{{ judge.id }}" name="code" type="password" autocomplete="off" required>
+<button>Ask this judge again</button>
+</form>
+{% endif %}
+{% else %}
+<p class="problem">No ruling: the run was interrupted</p>
+{% endif %}
+</article>
+{% endfor %}
+</div>
+{% endif %}
+</div>
+
+<section>
+<h2>The four arguments</h2>
+{% for advocate in advocates %}
+{% set outcome = outcomes.get(advocate.id) %}
+<details class="{{ advocate.side|lower }}">
+<summary>{{ mark(advocate.id) }}{{ advocate.name }} <small>{{ advocate.side }}</small>{% if not outcome or outcome.failed %} <b class="bad">{{ states[advocate.id] }}</b>{% endif %}</summary>
+{% if outcome and outcome.output %}
+{% set argument = outcome.output %}
+<p><b>{{ argument.position }}</b></p>
+<ol>{% for item in argument.argument %}<li>{{ item.point }} <span class="fact">Fact: {{ item.fact }}</span></li>{% endfor %}</ol>
+<h3>Strongest point against</h3>
+<p>{{ argument.strongest_point_against.point }}</p>
+<p><b>Answer:</b> {{ argument.strongest_point_against.answer }}</p>
+<h3>Doubt</h3>
+<p>{{ argument.doubt }}</p>
+<h3>Closing</h3>
+<p>{{ argument.closing }}</p>
+{% elif outcome %}
+<p>This advocate failed: {{ outcome.reason }}</p>
+{% else %}
+<p>There is no argument.</p>
+{% endif %}
+</details>
+{% endfor %}
+</section>
+{% endif %}
+
+<details class="sheet"{% if not reading %} open{% endif %}>
+<summary>The charge sheet{% if run.edited %} <small>Edited charge sheet</small>{% endif %}</summary>
+{{ run.sheet|sheet }}
+</details>
+<p><a href="/runs/{{ run.id }}/cost">What this run cost</a></p>
+{% endblock %}

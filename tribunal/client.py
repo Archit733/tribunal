@@ -47,6 +47,10 @@ class ProviderError(Exception):
     """The provider gave no usable reply. The message must be safe to log and show."""
 
 
+class TurnedAway(ProviderError):
+    """The provider refused the call before any model worked on it, so it cost nothing."""
+
+
 class CallFailed(Exception):
     """The call gave no usable output. The message is safe to show to a user."""
 
@@ -100,21 +104,23 @@ class ModelClient:
         )
         largest = self._largest_cost(request)
         self._budget.reserve(largest)
-        reply, output, outcome = None, None, "ok"
+        reply, output, outcome, cost = None, None, "ok", largest
         started = time.monotonic()
         try:
             reply = self._provider(request)
+            cost = reply.cost if reply.cost is not None else largest
             output = output_format.parse(reply.text)
         except InvalidOutput as error:
             outcome = f"wrong format: {error}"
         except TimeoutError:
             outcome = "the model took too long"
+        except TurnedAway as error:
+            outcome, cost = str(error), 0.0
         except ProviderError as error:
             outcome = str(error)
         except Exception as error:  # noqa: BLE001 - any provider fault is a failed call
             # Only the kind of error is kept: its message could hold a key.
             outcome = f"the model could not be reached ({type(error).__name__})"
-        cost = reply.cost if reply and reply.cost is not None else largest
         self._budget.settle(largest, cost)
         self._log(CallRecord(
             role_id=role_id, attempt=attempt, model=model,

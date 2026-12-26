@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block page %}home{% endblock %}
+{% block main %}
+<div class="hero">
+<h1>Was Jon Snow justified in killing Daenerys Targaryen?</h1>
+<p class="lead">Four AI advocates argue the case, then three AI judges rule separately, each from a different school of ethics. You give your own verdict first, and the final judgment stays with you.</p>
+</div>
+<div class="choices">
+<section>
+<h2>Read an example</h2>
+{% if examples %}
+<p>A finished run, open to everyone.</p>
+<ul class="examples">
+{% for example in examples %}
+<li><a class="button" href="/runs/{{ example.id }}">Open example {{ loop.index }}</a>
+<small>Run on {{ example.created_at.strftime("%-d %B %Y") }}{% if example.edited %} · Edited charge sheet{% endif %}</small></li>
+{% endfor %}
+</ul>
+{% else %}
+<p>No example has been added yet.</p>
+{% endif %}
+</section>
+<section>
+<h2>Start a new run</h2>
+<p>You need an access code, because each run costs money. It takes about a minute.</p>
+<p><a class="button second" href="/new">Start a run with a code</a></p>
+</section>
+</div>
+{% endblock %}
