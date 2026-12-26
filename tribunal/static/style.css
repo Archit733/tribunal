@@ -1,0 +1,64 @@
+:root {
+  color-scheme: light dark;
+  --page: light-dark(#f7f6f3, #16181c);
+  --card: light-dark(#ffffff, #1f2227);
+  --ink: light-dark(#1d2025, #e9e7e2);
+  --soft: light-dark(#575c66, #a9adb6);
+  --line: light-dark(#d9d6cf, #383c44);
+  --accent: light-dark(#23466b, #a9c8ea);
+  --on-accent: light-dark(#ffffff, #14202d);
+  --bad: light-dark(#99301f, #f2a08f);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 1rem/1.6 system-ui, sans-serif; }
+.top, main, footer { max-width: 84rem; margin: 0 auto; padding: 1rem 1.5rem; }
+.top a { color: var(--ink); font: 600 1.1rem Georgia, serif; text-decoration: none; }
+h1, h2 { font-family: Georgia, serif; line-height: 1.25; }
+h1 { font-size: clamp(1.6rem, 4vw, 2.3rem); max-width: 26ch; }
+h2 { font-size: 1.3rem; margin: 0 0 .5rem; }
+h3 { font-size: .95rem; margin: 1.2rem 0 .2rem; }
+p { margin: .4rem 0; }
+main > p, .sheet > *, .decide > p, form > .hint { max-width: 70ch; }
+.lead { font-size: 1.15rem; }
+small, .hint, footer { color: var(--soft); font-size: .9rem; font-weight: 400; }
+h2 small { display: block; font-family: system-ui, sans-serif; }
+a { color: var(--accent); }
+section, details, .ruling { background: var(--card); border: 1px solid var(--line); border-radius: .5rem; padding: 1.25rem; }
+main > section, main > details, .choices, .results { margin: 1.5rem 0; }
+section details { margin: .5rem 0; padding: .75rem 1rem; }
+summary { cursor: pointer; font-weight: 600; }
+.choices { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); max-width: 56rem; }
+.examples, .roles { list-style: none; padding: 0; margin: 0; }
+.examples small { display: block; margin: .3rem 0 1rem; }
+.roles { display: grid; gap: 0 2rem; grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr)); }
+.roles > li { display: flex; justify-content: space-between; gap: 1rem; border-bottom: 1px solid var(--line); margin: 0; padding: .45rem 0; }
+[data-state="waiting"], [data-state="not called"] { color: var(--soft); font-weight: 400; }
+[data-state="working"] { color: var(--accent); }
+[data-state="failed"], .bad, .error, .problem { color: var(--bad); }
+.error, .problem { font-weight: 600; }
+.label { display: inline-block; border: 1px solid currentColor; border-radius: .3rem; padding: .1rem .5rem; font-weight: 600; }
+label, legend { display: block; font-weight: 600; margin-top: 1rem; }
+fieldset { border: 0; margin: 0; padding: 0; }
+.option { font-weight: 400; margin: .3rem 0; padding: .3rem 0; }
+input:not([type="radio"]), textarea { width: 100%; max-width: 40rem; padding: .55rem .7rem; font: inherit; color: inherit; background: var(--page); border: 1px solid var(--soft); border-radius: .3rem; }
+textarea { max-width: none; font: .9rem/1.55 ui-monospace, monospace; }
+button, .button { display: inline-block; margin-top: 1rem; padding: .6rem 1.1rem; font: 600 1rem system-ui, sans-serif; color: var(--on-accent); background: var(--accent); border: 1px solid var(--accent); border-radius: .3rem; text-decoration: none; cursor: pointer; }
+.button { margin-top: .4rem; }
+.second { color: var(--accent); background: none; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.results { display: grid; gap: 1rem; }
+.rulings { display: grid; gap: 1rem; }
+.ruling { display: flex; flex-direction: column; overflow-wrap: anywhere; }
+.ruling ol, section ol { padding-left: 1.2rem; margin: .3rem 0; }
+li + li { margin-top: .5rem; }
+.fact { display: block; color: var(--soft); font-size: .9rem; }
+.verdict, .verdict-mine { font: 700 1.15rem Georgia, serif; }
+.verdict { margin-top: auto; padding-top: 1rem; border-top: 1px solid var(--line); }
+.wide { overflow-x: auto; }
+table { border-collapse: collapse; background: var(--card); font-variant-numeric: tabular-nums; }
+th, td { border: 1px solid var(--line); padding: .4rem .7rem; text-align: left; }
+@media (min-width: 60rem) {
+  .results { grid-template-columns: 13rem 1fr; align-items: start; }
+  .rulings { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .results > .mine { position: sticky; top: 1rem; }
+}

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Start a run · The Tribunal{% endblock %}
+{% block main %}
+<h1>Start a run</h1>
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+<form method="post" action="/runs">
+<label for="sheet">Charge sheet</label>
+<p class="hint" id="sheet-hint">This is the official sheet. You can run it as it is, or edit it: the run is then labelled “Edited charge sheet”. Keep the headings and field names. The limit is {{ "{:,}".format(limit) }} characters.</p>
+<textarea id="sheet" name="sheet" rows="22" aria-describedby="sheet-hint" required>
+{{ sheet }}</textarea>
+<label for="code">Access code</label>
+<input id="code" name="code" type="password" autocomplete="off" required>
+<button>Start the run</button>
+</form>
+{% endblock %}

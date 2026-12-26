@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Cost of this run · The Tribunal{% endblock %}
+{% block main %}
+<h1>What this run cost</h1>
+{% if run.edited %}<p class="label">Edited charge sheet</p>{% endif %}
+<p><a href="/runs/{{ run.id }}">Back to the run</a></p>
+<div class="wide">
+<table>
+<thead>
+<tr><th>Role</th><th>Attempt</th><th>Model</th><th>Tokens in</th><th>Tokens out</th><th>Seconds</th><th>Result</th><th>Cost</th></tr>
+</thead>
+<tbody>
+{% for call in calls %}
+<tr><td>{{ names[call.role_id] }}</td><td>{{ call.attempt }}</td><td>{{ call.model }}</td><td>{{ call.prompt_tokens if call.prompt_tokens is not none else "unknown" }}</td><td>{{ call.completion_tokens if call.completion_tokens is not none else "unknown" }}</td><td>{{ "%.1f"|format(call.latency) }}</td><td>{{ call.outcome }}</td><td>${{ "%.4f"|format(call.cost) }}</td></tr>
+{% endfor %}
+</tbody>
+<tfoot>
+<tr><th colspan="7">Total</th><td>${{ "%.4f"|format(total) }}</td></tr>
+</tfoot>
+</table>
+</div>
+<p class="hint">When a call fails without saying what it cost, the largest amount it could have cost is counted.</p>
+{% endblock %}
