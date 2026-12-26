@@ -55,12 +55,15 @@ If a second attempt at the same fault fails, stop. Describe the fault and what y
 ## Commands
 
 - Set up the checks once per clone: `python3 -m venv .venv && .venv/bin/pip install -r requirements-dev.txt`, `brew install gitleaks`, `git config core.hooksPath .githooks`
-- Run all tests: `python3 -m unittest`
+- Run all tests: `.venv/bin/python -m unittest`. They start their own private Postgres.
+- Try the app for free, with stand-in replies: `.venv/bin/python -m tests.try_app`, then open port 8000. The code is `try`.
+- Run the app with real models: `.venv/bin/python -m tribunal.server`. Every run it starts spends credit, so ask the owner first.
+- Make a run public: `.venv/bin/python -m tribunal.examples add FILE`, or `mark RUN_ID`. It changes the database in `DATABASE_URL`.
 - Run every check, as the commit hook does: `.githooks/pre-commit`
 - Have a finished branch reviewed: `/review-turn`. The reviewer reads and reports but cannot edit; the owner decides what to act on.
-- Run the official case once with real models: `python3 -m tribunal FILE`. It spends credit, so ask the owner first. The key is read from `.env`, which must never be printed.
+- Run the official case once with real models: `.venv/bin/python -m tribunal FILE`. It spends credit, so ask the owner first. The key is read from `.env`, which must never be printed.
 
-There is no web app to start yet. Add each new command here in the turn that creates it.
+Add each new command here in the turn that creates it.
 
 ## Lessons
 

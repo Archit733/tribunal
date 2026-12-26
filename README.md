@@ -14,28 +14,41 @@ It is made for ethics students who want to see how different principles handle t
 | Checks that refuse any advocate or judge reply in the wrong format | Done |
 | Running the seven agents in order, kept apart, with retries and a cost limit | Done |
 | Connection to real AI models through OpenRouter | Done, with [three real runs](docs/runs/) so far |
-| Web pages, saved runs and the deployed app | Not built yet |
+| Web pages, saved runs, access code, spending limits and an example run | Done |
+| The deployed app | Not done yet |
 
-There is no web application to start yet. You can run the tests, or run the case once from the command line.
+## Set it up
 
-## Run the tests
-
-You need Git and Python 3.12. There is nothing to install, no key is needed, and no AI model is called.
+You need Git, Python 3.12 and Postgres. On a Mac, `brew install postgresql@17` installs Postgres. It does not need to be running.
 
 ```bash
 git clone https://github.com/Archit733/tribunal.git
 cd tribunal
-python3 -m unittest
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
 ```
 
-The last line should read `OK`. The same tests run on GitHub after every push.
+## Try the app for free
+
+```bash
+.venv/bin/python -m tests.try_app
+```
+
+Open <http://127.0.0.1:8000>. The example is a real saved run. A run you start yourself, with the access code `try`, uses stand-in sentences in place of AI replies, and in the first one a judge fails so you can see how that looks. Everything is thrown away when you stop it with Ctrl+C.
+
+## Run the tests
+
+```bash
+.venv/bin/python -m unittest
+```
+
+The last line should read `OK`. No key is needed and no AI model is called. The tests start their own private Postgres and remove it afterwards. The same tests run on GitHub after every push.
 
 ## Before you change the code
 
 Every commit is checked for leaked keys, careless patterns, wrong types and failing tests. Set this up once:
 
 ```bash
-python3 -m venv .venv
 .venv/bin/pip install -r requirements-dev.txt
 brew install gitleaks
 git config core.hooksPath .githooks
@@ -43,7 +56,7 @@ git config core.hooksPath .githooks
 
 Work on a branch and open a pull request. GitHub runs the same checks and refuses the merge if one fails.
 
-## Run the case with real models
+## Run the case once from the command line
 
 This spends a little OpenRouter credit: the first run cost under one cent. A run cannot pass $0.40.
 
@@ -52,12 +65,23 @@ This spends a little OpenRouter credit: the first run cost under one cent. A run
 3. Run:
 
 ```bash
-python3 -m tribunal my-run.json
+.venv/bin/python -m tribunal my-run.json
 ```
 
 To give the judges a stronger model, add `--judges anthropic/claude-sonnet-5.5`.
 
 The four arguments, three rulings and the cost of every call are saved in `my-run.json`.
+
+## Run the app with real models
+
+Put two more lines in `.env`: `DATABASE_URL`, the address of a Postgres database, and `ACCESS_CODE`, a long code of your own that lets people start runs. [`.env.example`](.env.example) shows all three names. Then:
+
+```bash
+.venv/bin/python -m tribunal.examples add docs/runs/third-real-run.json
+.venv/bin/python -m tribunal.server
+```
+
+The judges use Claude Sonnet 5.5, so a run costs about $0.13. The app allows 5 runs a day and $5 in total.
 
 ## Find your way around
 
