@@ -2,9 +2,11 @@
 
 Was Jon Snow justified in killing Daenerys Targaryen?
 
-The Tribunal is a web application, now being built, that puts this one hard decision before a panel of AI agents. Four advocates argue the case, two on each side. Three judges, with profiles based on Kant, Mill and Arendt, then rule separately. Their verdicts appear side by side and are never combined, because **the final judgment stays with the user**.
+The Tribunal is a web application that puts this one hard decision before a panel of AI agents. Four advocates argue the case, two on each side. Three judges, with profiles based on Kant, Mill and Arendt, then rule separately. Their verdicts appear side by side and are never combined, because **the final judgment stays with the user**.
 
 The Tribunal comes in **two versions**. In version 1, one AI model plays all seven roles. In version 2, seven different models play them. Everything else is the same, so the two can be compared. [`SPEC.md`](SPEC.md#6-models-and-limits) lists the models.
+
+**Open it here: <https://tribunal-3d87.onrender.com>**. The free host sleeps when nobody uses it, so the first page can take about a minute. The example runs need no code. Starting a new run needs an access code, because it costs money.
 
 It is made for ethics students who want to see how different principles handle the same facts.
 
@@ -18,7 +20,7 @@ It is made for ethics students who want to see how different principles handle t
 | Connection to real AI models through OpenRouter | Done, with [four real runs](docs/runs/) so far |
 | Web pages, saved runs, access code, spending limits and an example run | Done |
 | Two versions: one model for all roles, or seven different ones | Done. Version 2 has had one real run so far |
-| The deployed app | Not done yet |
+| The deployed app | Done: <https://tribunal-3d87.onrender.com> |
 
 ## Set it up
 
