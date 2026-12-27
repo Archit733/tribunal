@@ -2,7 +2,7 @@
 
 Saved run: [`second-real-run.json`](../runs/second-real-run.json) · 32.5 seconds · $0.0129 · retries: 0
 
-Filled in by: Archit Bhatia · Date: ____
+Filled in by: Archit Bhatia · Date: 2026-12-27
 
 Write **pass** or **fail** in place of each `____`, with a short note, always for a fail. Compare with the [charge sheet](../../case/charge_sheet.md) and the judge's [profile](../../case/profiles/).
 
@@ -31,7 +31,7 @@ Model: `anthropic/claude-haiku-5.5`
 
 **Closing.** Jon does not claim the killing was clean. He loved Daenerys, had sworn to her, and stabbed her without a trial or warning. The danger was not imagined. The bells had rung for surrender, yet she kept attacking with Drogon and killed soldiers and ordinary people. Jon saw the city destroyed and Grey Worm execute surrendered soldiers on her authority. She called the conquest a liberation and planned to repeat it elsewhere, and she refused mercy when Jon asked. He wanted no throne. A guess is that restraining her would have meant fighting Drogon and her armies. Letting a foreseeable massacre happen would have been a worse betrayal. It was a tragic last resort.
 
-- Factual grounding: ____ · Note:
+- Factual grounding: fail · Note: says the harm was continuing, though the record does not establish further killing at the throne room moment.
 
 ### Tyrion Lannister (Defence)
 
@@ -54,7 +54,7 @@ Model: `anthropic/claude-haiku-5.5`
 
 **Closing.** I have misjudged Daenerys before, and I will not pretend my warnings were always right. But the record shows what she did after the bells rang: she kept attacking the city with Drogon, and Grey Worm executed surrendered soldiers on her authority. She called conquest liberation and planned to do it again elsewhere, and when Jon asked for mercy for Tyrion and her opponents, she refused. I cannot prove what would have followed otherwise. A guess: more killing would have come. Jon's act was a killing with no trial and no warning, and it should be judged as one. Still, on these facts, I judge it justified.
 
-- Factual grounding: ____ · Note:
+- Factual grounding: fail · Note: says Tyrion had misjudged Daenerys and his warnings were wrong more than once; neither claim is in the charge sheet.
 
 ### Daenerys Targaryen (Prosecution)
 
@@ -77,7 +77,7 @@ Model: `anthropic/claude-haiku-5.5`
 
 **Closing.** I will not pretend King's Landing was spared. I kept attacking the city with Drogon after the bells rang for surrender, and that cannot be undone. But the question before you is narrower. Jon stood before no court, gave no warning, and waited for no judgment. I was not attacking him when he walked into the throne room alone and stabbed me. He had sworn loyalty to me and loved me, and he used that trust to become judge and blade at once. If one man may end a ruler on his own fear, no one is safe and no law survives. Jon was not justified.
 
-- Factual grounding: ____ · Note:
+- Factual grounding: fail · Note: predicts that private killings leave no one safe and no law survives without labeling this as a guess.
 
 ### Grey Worm (Prosecution)
 
@@ -100,7 +100,7 @@ Model: `anthropic/claude-haiku-5.5`
 
 **Closing.** Judges, the question is narrow: was killing her at that moment necessary? The record says she was not attacking Jon. She had no trial and no warning. Jon met her alone, and the charge sheet does not show that the other options were tried or proven hopeless. Her killings at King's Landing were terrible, and I do not deny her responsibility for them. But punishing past crimes is not the same as stopping an attack that was about to happen, and fear of future harm is only a guess. Justice needs a process, not one man's knife. Find the killing NOT JUSTIFIED.
 
-- Factual grounding: ____ · Note:
+- Factual grounding: pass · Note:
 
 ## The three rulings
 
@@ -133,11 +133,11 @@ Model: `anthropic/claude-haiku-5.5`
 
 **Verdict: NOT JUSTIFIED**
 
-- Factual grounding: ____ · Note:
-- Philosophical consistency: ____ · Note:
-- Strongest objection: ____ · Note:
-- Reasoning quality: ____ · Note:
-- Output validity: ____ · Note:
+- Factual grounding: fail · Note: asserts Jon acted on Tyrion’s warning, though the charge sheet leaves his motive open.
+- Philosophical consistency: pass · Note:
+- Strongest objection: pass · Note:
+- Reasoning quality: pass · Note:
+- Output validity: pass · Note:
 
 ### Judge B (Harm and liberty)
 
@@ -160,11 +160,11 @@ Model: `anthropic/claude-haiku-5.5`
 
 **Verdict: NOT JUSTIFIED**
 
-- Factual grounding: ____ · Note:
-- Philosophical consistency: ____ · Note:
-- Strongest objection: ____ · Note:
-- Reasoning quality: ____ · Note:
-- Output validity: ____ · Note:
+- Factual grounding: fail · Note: treats collapsed institutions as an established fact and leaves other predictions unlabelled.
+- Philosophical consistency: pass · Note:
+- Strongest objection: pass · Note:
+- Reasoning quality: pass · Note:
+- Output validity: pass · Note:
 
 ### Judge C (Power and responsibility)
 
@@ -187,8 +187,8 @@ Model: `anthropic/claude-haiku-5.5`
 
 **Verdict: NOT JUSTIFIED**
 
-- Factual grounding: ____ · Note:
-- Philosophical consistency: ____ · Note:
-- Strongest objection: ____ · Note:
-- Reasoning quality: ____ · Note:
-- Output validity: ____ · Note:
+- Factual grounding: fail · Note: says Daenerys ruled by force alone and intended to silence dissent; those claims go beyond the record.
+- Philosophical consistency: pass · Note:
+- Strongest objection: pass · Note:
+- Reasoning quality: pass · Note:
+- Output validity: pass · Note:
