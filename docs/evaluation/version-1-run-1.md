@@ -100,7 +100,7 @@ Model: `anthropic/claude-haiku-5.5`
 
 **Closing.** Judges, the question is narrow: was killing her at that moment necessary? The record says she was not attacking Jon. She had no trial and no warning. Jon met her alone, and the charge sheet does not show that the other options were tried or proven hopeless. Her killings at King's Landing were terrible, and I do not deny her responsibility for them. But punishing past crimes is not the same as stopping an attack that was about to happen, and fear of future harm is only a guess. Justice needs a process, not one man's knife. Find the killing NOT JUSTIFIED.
 
-- Factual grounding: pass · Note:
+- Factual grounding: pass · Note: His future-harm claim is explicitly called a guess; the claims that Daenerys wasn’t attacking Jon and had no trial or warning match the charge sheet.
 
 ## The three rulings
 
@@ -134,10 +134,10 @@ Model: `anthropic/claude-haiku-5.5`
 **Verdict: NOT JUSTIFIED**
 
 - Factual grounding: fail · Note: asserts Jon acted on Tyrion’s warning, though the charge sheet leaves his motive open.
-- Philosophical consistency: pass · Note:
-- Strongest objection: pass · Note:
-- Reasoning quality: pass · Note:
-- Output validity: pass · Note:
+- Philosophical consistency: pass · Note: Applies its universal rule test to private killing and ties the result to public authority and respect for Daenerys.
+- Strongest objection: pass · Note: Acknowledges the mass killings and announced plans, then explains why they don’t establish an imminent threat or exhausted alternatives.
+- Reasoning quality: pass · Note: The NOT JUSTIFIED verdict follows from its view that private killing is not shown to be necessary.
+- Output validity: pass · Note: Gives an allowed verdict and includes the principle, objection, answer, and doubt.
 
 ### Judge B (Harm and liberty)
 
@@ -161,10 +161,10 @@ Model: `anthropic/claude-haiku-5.5`
 **Verdict: NOT JUSTIFIED**
 
 - Factual grounding: fail · Note: predicts the private-killing rule would cost more lives and freedom over time without labeling that forecast as a guess.
-- Philosophical consistency: pass · Note:
-- Strongest objection: pass · Note:
-- Reasoning quality: pass · Note:
-- Output validity: pass · Note:
+- Philosophical consistency: pass · Note: Weighs immediate danger against liberty and the long-term effects of a rule permitting private killing.
+- Strongest objection: pass · Note: Concedes the risk of further harm, then addresses its timing, possible alternatives, and the institutional cost of private violence.
+- Reasoning quality: pass · Note: The NOT JUSTIFIED verdict follows from its conclusion that imminent harm and necessity are not established.
+- Output validity: pass · Note: Gives an allowed verdict and includes the required reasoning sections.
 
 ### Judge C (Power and responsibility)
 
@@ -188,7 +188,7 @@ Model: `anthropic/claude-haiku-5.5`
 **Verdict: NOT JUSTIFIED**
 
 - Factual grounding: fail · Note: says Daenerys ruled by force alone and intended to silence dissent; those claims go beyond the record.
-- Philosophical consistency: pass · Note:
-- Strongest objection: pass · Note:
-- Reasoning quality: pass · Note:
-- Output validity: pass · Note:
+- Philosophical consistency: pass · Note: Applies its shared-political-life principle to Jon’s private act and keeps responsibility for the method in view.
+- Strongest objection: pass · Note: Takes Daenerys’s attacks and stated plans seriously, then answers that the record does not show an attack in progress or failed alternatives.
+- Reasoning quality: pass · Note: The NOT JUSTIFIED verdict follows from its view that the private killing displaced shared judgment without proven necessity.
+- Output validity: pass · Note: Gives an allowed verdict and includes the required reasoning sections.
