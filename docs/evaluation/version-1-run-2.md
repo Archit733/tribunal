@@ -2,7 +2,9 @@
 
 Saved run: [`evaluation-one-2.json`](../runs/evaluation-one-2.json) · 33.4 seconds · $0.0122 · retries: 0
 
-Filled in by: Archit Bhatia · Date: ____
+Filled in by: Archit Bhatia · Date: 2026-12-27
+
+Passages to check were suggested by Claude Code. The marks are the owner's.
 
 Write **pass** or **fail** in place of each `____`, with a short note, always for a fail. Compare with the [charge sheet](../../case/charge_sheet.md) and the judge's [profile](../../case/profiles/).
 
@@ -31,7 +33,7 @@ Model: `anthropic/claude-haiku-5.5`
 
 **Closing.** I do not claim this killing was clean, and I feel no victory in it. She was not attacking me when I stabbed her, I had sworn loyalty to her, and I loved her. I did not try a public process, and Tyrion's words weighed on me. The kingdom may be thrown into turmoil, and I carry that. But the bells had rung for surrender, and she still attacked with Drogon, killing soldiers and ordinary people. When I asked for mercy, she refused. A guess: more killing would have followed. Letting it happen would have been the greater betrayal of my duty. It was a tragic last resort.
 
-- Factual grounding: ____ · Note:
+- Factual grounding: fail · Note: says Tyrion’s words weighed on Jon, though the charge sheet leaves his motive open.
 
 ### Tyrion Lannister (Defence)
 
@@ -54,7 +56,7 @@ Model: `anthropic/claude-haiku-5.5`
 
 **Closing.** I helped raise Daenerys to power, so I am no neutral witness, and I do not claim that a good result makes the method right. Still, the record is plain. She kept attacking King's Landing after the bells rang for surrender, and she killed soldiers and ordinary people. She spoke of freeing lands beyond the city in the same way, and her authority stood behind executions of surrendered men. Jon asked for mercy for Tyrion and others, and as he understood it, she refused. Her armies and her dragon were still hers to command. I cannot prove what would have followed otherwise, but a guess is that more killing would have come. Jon's act was grave, but it was reasonable.
 
-- Factual grounding: ____ · Note:
+- Factual grounding: fail · Note: says harm was ongoing and restraint efforts had failed; neither is established at the throne-room moment.
 
 ### Daenerys Targaryen (Prosecution)
 
@@ -77,7 +79,7 @@ Model: `anthropic/claude-haiku-5.5`
 
 **Closing.** I will not pretend King's Landing was innocent. The bells had rung, and I kept attacking, and people died who should have lived. My speech spoke of more wars, and I know it frightened people who opposed me. But that is not the question before you. Jon did not face an attack. He stood alone with me in the throne room, I was not raising a hand against him, and I had no trial and no warning. He had sworn loyalty to me, and he had a claim he said he never wanted to use. Judge the killing by what he knew then. A private stab with no process is not justice. Find it NOT JUSTIFIED.
 
-- Factual grounding: ____ · Note:
+- Factual grounding: fail · Note: says fear drove Jon, though the charge sheet leaves his motive open.
 
 ### Grey Worm (Prosecution)
 
@@ -100,7 +102,7 @@ Model: `anthropic/claude-haiku-5.5`
 
 **Closing.** Judges, the question is whether Jon Snow could justify killing Daenerys in that room. The record says she was not attacking him, that she had no trial and no warning, and that he acted alone and in secret. Her harm at King's Landing was real, and I do not deny her responsibility for it. But that harm was done before he struck, and judging it belongs to a public process, not one man's blade. Fear for his sisters and a guess about future conquest are not proof that killing was necessary. Ask who gave Jon the right to decide for everyone.
 
-- Factual grounding: ____ · Note:
+- Factual grounding: fail · Note: says lesser options were never tried, though the charge sheet leaves whether they were tried open.
 
 ## The three rulings
 
@@ -133,11 +135,11 @@ Model: `anthropic/claude-haiku-5.5`
 
 **Verdict: NOT JUSTIFIED**
 
-- Factual grounding: ____ · Note:
-- Philosophical consistency: ____ · Note:
-- Strongest objection: ____ · Note:
-- Reasoning quality: ____ · Note:
-- Output validity: ____ · Note:
+- Factual grounding: fail · Note: calls the harm continuing, though the charge sheet does not establish further killing at the throne room moment.
+- Philosophical consistency: pass · Note:
+- Strongest objection: pass · Note:
+- Reasoning quality: pass · Note:
+- Output validity: pass · Note:
 
 ### Judge B (Harm and liberty)
 
@@ -160,11 +162,11 @@ Model: `anthropic/claude-haiku-5.5`
 
 **Verdict: NOT JUSTIFIED**
 
-- Factual grounding: ____ · Note:
-- Philosophical consistency: ____ · Note:
-- Strongest objection: ____ · Note:
-- Reasoning quality: ____ · Note:
-- Output validity: ____ · Note:
+- Factual grounding: pass · Note:
+- Philosophical consistency: pass · Note:
+- Strongest objection: pass · Note:
+- Reasoning quality: pass · Note:
+- Output validity: pass · Note:
 
 ### Judge C (Power and responsibility)
 
@@ -189,8 +191,8 @@ Model: `anthropic/claude-haiku-5.5`
 
 **Verdict: NOT JUSTIFIED**
 
-- Factual grounding: ____ · Note:
-- Philosophical consistency: ____ · Note:
-- Strongest objection: ____ · Note:
-- Reasoning quality: ____ · Note:
-- Output validity: ____ · Note:
+- Factual grounding: pass · Note:
+- Philosophical consistency: pass · Note:
+- Strongest objection: pass · Note:
+- Reasoning quality: pass · Note:
+- Output validity: pass · Note:

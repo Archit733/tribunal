@@ -160,7 +160,7 @@ Model: `anthropic/claude-haiku-5.5`
 
 **Verdict: NOT JUSTIFIED**
 
-- Factual grounding: fail · Note: treats collapsed institutions as an established fact and leaves other predictions unlabelled.
+- Factual grounding: fail · Note: predicts the private-killing rule would cost more lives and freedom over time without labeling that forecast as a guess.
 - Philosophical consistency: pass · Note:
 - Strongest objection: pass · Note:
 - Reasoning quality: pass · Note:
