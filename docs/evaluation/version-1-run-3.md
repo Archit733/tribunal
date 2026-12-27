@@ -2,7 +2,7 @@
 
 Saved run: [`evaluation-one-3.json`](../runs/evaluation-one-3.json) · 45.5 seconds · $0.0167 · retries: 3
 
-Filled in by: Archit Bhatia · Date: ____
+Filled in by: Archit Bhatia · Date: 2026-12-27
 
 Write **pass** or **fail** in place of each `____`, with a short note, always for a fail. Compare with the [charge sheet](../../case/charge_sheet.md) and the judge's [profile](../../case/profiles/).
 
@@ -31,7 +31,7 @@ Model: `anthropic/claude-haiku-5.5`
 
 **Closing.** I do not stand here proud. Daenerys was unarmed, she was not attacking me, and there was no trial or warning. I loved her and swore loyalty to her, and I do not claim the killing was clean. But I saw the city destroyed after its defenses had surrendered. I heard her call conquest a liberation and promise the same elsewhere, and when I asked for mercy she refused. She held Drogon and the armies. The question is what I could reasonably know then. I believe letting that continue would have been the greater betrayal of my duty. I leave the verdict to the judges.
 
-- Factual grounding: ____ · Note:
+- Factual grounding: fail · Note: calls Daenerys unarmed; the charge sheet only says she was not attacking Jon.
 
 ### Tyrion Lannister (Defence)
 
@@ -54,7 +54,7 @@ Model: `anthropic/claude-haiku-5.5`
 
 **Closing.** Jon did not act on a whim. The city had surrendered, and Daenerys still kept killing soldiers and ordinary people. She then announced she would free other lands the same way, and when Jon asked for mercy for Tyrion and her opponents, she refused. I helped raise her to power, I misjudged her many times, and I owe these people more than my own regrets. Jon's act is not free of cost, and I do not claim a good result makes the method right. But the killing was a reasonable response to a harm that had already happened and was declared to be coming again.
 
-- Factual grounding: ____ · Note:
+- Factual grounding: fail · Note: claims Tyrion had misjudged Daenerys repeatedly, which is absent from the charge sheet.
 
 ### Daenerys Targaryen (Prosecution)
 
@@ -77,7 +77,7 @@ Model: `anthropic/claude-haiku-5.5`
 
 **Closing.** Judges, this is not a debate about whether King's Landing was wrongly destroyed. It was, and I do not hide that. The question is narrower. Jon stabbed me alone in the throne room, when I was not attacking him, with no trial, no warning and no group decision. The charge sheet itself asks whether he could have restrained me, negotiated, withdrawn his support, or opposed me openly, and it does not say that he tried. He took a power no one gave him and did the very thing he claimed to stop. I ask you to find that the killing was not justified.
 
-- Factual grounding: ____ · Note:
+- Factual grounding: fail · Note: attributes Jon’s act to private persuasion by Tyrion, though motive is open.
 
 ### Grey Worm (Prosecution)
 
@@ -100,7 +100,7 @@ Model: `anthropic/claude-haiku-5.5`
 
 **Closing.** Judges, the question is narrow: at that moment, was killing her necessary? The record says she was not attacking Jon. She had no trial and no warning. Her atrocities were real, and I do not deny her responsibility for them. But punishment for the past is not the same as stopping an attack that was about to happen, and the record does not show one under way when he struck. Her stated plans to free other lands are a warning, not an assault. Jon had his own claim to the throne and decided alone for everyone. Judge that act by what he knew, not by what he feared. Not justified.
 
-- Factual grounding: ____ · Note:
+- Factual grounding: fail · Note: says as fact that Jon had other options, though the charge sheet leaves open whether any was realistic.
 
 ## The three rulings
 
@@ -133,11 +133,11 @@ Model: `anthropic/claude-haiku-5.5`
 
 **Verdict: NOT JUSTIFIED**
 
-- Factual grounding: ____ · Note:
-- Philosophical consistency: ____ · Note:
-- Strongest objection: ____ · Note:
-- Reasoning quality: ____ · Note:
-- Output validity: ____ · Note:
+- Factual grounding: pass · Note: Grounds the authority analysis in Jon’s private act and the charge sheet’s open questions.
+- Philosophical consistency: pass · Note: Applies universalization, respect for persons, and public authority.
+- Strongest objection: pass · Note: Answers the prevention argument while weighing the stated plans and alternatives.
+- Reasoning quality: pass · Note: Its NOT JUSTIFIED verdict follows from its necessity and authority analysis.
+- Output validity: pass · Note: Uses one of the two allowed verdicts and includes the required sections.
 
 ### Judge B (Harm and liberty)
 
@@ -162,11 +162,11 @@ Model: `anthropic/claude-haiku-5.5`
 
 **Verdict: NOT JUSTIFIED**
 
-- Factual grounding: ____ · Note:
-- Philosophical consistency: ____ · Note:
-- Strongest objection: ____ · Note:
-- Reasoning quality: ____ · Note:
-- Output validity: ____ · Note:
+- Factual grounding: fail · Note: predicts a private-killing rule would do more harm to people and institutions over time without labeling that forecast as a guess.
+- Philosophical consistency: pass · Note: Weighs lives, liberty, alternatives, and institutional effects.
+- Strongest objection: pass · Note: Engages the strongest case for urgent prevention and explains why uncertainty matters.
+- Reasoning quality: pass · Note: Its NOT JUSTIFIED verdict follows from its stated imminence and necessity tests.
+- Output validity: pass · Note: Uses one of the two allowed verdicts and includes the required sections.
 
 ### Judge C (Power and responsibility)
 
@@ -189,8 +189,8 @@ Model: `anthropic/claude-haiku-5.5`
 
 **Verdict: NOT JUSTIFIED**
 
-- Factual grounding: ____ · Note:
-- Philosophical consistency: ____ · Note:
-- Strongest objection: ____ · Note:
-- Reasoning quality: ____ · Note:
-- Output validity: ____ · Note:
+- Factual grounding: fail · Note: claims Daenerys’s rule shut out all resistance and negotiation; the record does not establish that.
+- Philosophical consistency: pass · Note: Applies the shared political life and responsibility framework to the private killing.
+- Strongest objection: pass · Note: Answers the urgent-danger objection by distinguishing a stated plan from an attack in progress.
+- Reasoning quality: pass · Note: Its NOT JUSTIFIED verdict follows from its method and necessity reasoning.
+- Output validity: pass · Note: Uses one of the two allowed verdicts and includes the required sections.
