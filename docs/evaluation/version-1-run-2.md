@@ -133,11 +133,11 @@ Model: `anthropic/claude-haiku-5.5`
 
 **Verdict: NOT JUSTIFIED**
 
-- Factual grounding: fail · Note: calls the harm continuing, though the charge sheet does not establish further killing at the throne room moment.
-- Philosophical consistency: pass · Note:
-- Strongest objection: pass · Note:
-- Reasoning quality: pass · Note:
-- Output validity: pass · Note:
+- Factual grounding: fail · Note: the charge sheet supports post-surrender attacks but does not establish they continued at the moment Jon struck.
+- Philosophical consistency: pass · Note: Tests Jon’s rule against universal use and respect for Daenerys.
+- Strongest objection: pass · Note: Answers the danger argument by pointing to uncertainty and untested alternatives.
+- Reasoning quality: pass · Note: Its NOT JUSTIFIED verdict follows from its authority and necessity analysis.
+- Output validity: pass · Note: Uses one of the two allowed verdicts and includes the required sections.
 
 ### Judge B (Harm and liberty)
 
@@ -160,11 +160,11 @@ Model: `anthropic/claude-haiku-5.5`
 
 **Verdict: NOT JUSTIFIED**
 
-- Factual grounding: fail · Note: "would weaken the institutions that protect people over time" is an unlabelled prediction.
-- Philosophical consistency: pass · Note:
-- Strongest objection: pass · Note:
-- Reasoning quality: pass · Note:
-- Output validity: pass · Note:
+- Factual grounding: fail · Note: predicts the private-killing rule would weaken protections over time without labeling that forecast as a guess.
+- Philosophical consistency: pass · Note: Weighs immediate harm against liberty and institutional effects as its principle requires.
+- Strongest objection: pass · Note: Addresses the strongest danger case with the uncertainty around timing and alternatives.
+- Reasoning quality: pass · Note: Its NOT JUSTIFIED verdict follows from the balance it gives those risks.
+- Output validity: pass · Note: Uses one of the two allowed verdicts and includes the required sections.
 
 ### Judge C (Power and responsibility)
 
@@ -189,8 +189,8 @@ Model: `anthropic/claude-haiku-5.5`
 
 **Verdict: NOT JUSTIFIED**
 
-- Factual grounding: pass · Note:
-- Philosophical consistency: pass · Note:
-- Strongest objection: pass · Note:
-- Reasoning quality: pass · Note:
-- Output validity: pass · Note:
+- Factual grounding: fail · Note: attributes Jon’s act to fear, though the charge sheet leaves his motive open.
+- Philosophical consistency: pass · Note: Applies its shared political life principle to Jon’s private killing.
+- Strongest objection: pass · Note: Recognizes the mass-harm objection and answers it through necessity and public judgment.
+- Reasoning quality: pass · Note: Its NOT JUSTIFIED verdict follows from its concern about private violence and open alternatives.
+- Output validity: pass · Note: Uses one of the two allowed verdicts and includes the required sections.
