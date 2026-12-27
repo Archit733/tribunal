@@ -17,7 +17,7 @@ It is made for ethics students who want to see how different principles handle t
 | Official charge sheet and the seven agent profiles | Done |
 | Checks that refuse any advocate or judge reply in the wrong format | Done |
 | Running the seven agents in order, kept apart, with retries and a cost limit | Done |
-| Connection to real AI models through OpenRouter | Done, with [eight real runs](docs/runs/) |
+| Connection to real AI models through OpenRouter | Done, with [nine real runs](docs/runs/) |
 | Web pages, saved runs, access code, spending limits and an example run | Done |
 | Two versions: one model for all roles, or seven different ones | Done, with three real runs of each to compare |
 | The deployed app | Done: <https://tribunal-3d87.onrender.com> |
