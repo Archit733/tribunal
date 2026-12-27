@@ -18,9 +18,10 @@ from tribunal.client import Budget, CallFailed, ModelClient, ProviderError, Requ
 from tribunal.environment import read_secret
 from tribunal.openrouter import OpenRouter
 from tribunal.outputs import ADVOCATE_FORMAT, JUDGE_FORMAT
-from tribunal.settings import Settings
+from tribunal.settings import Price, Settings
 
 KEY = "sk-test-not-a-real-key"
+HAIKU = "anthropic/claude-haiku-5.5"
 GOOD = {
     "choices": [{"message": {"content": "the reply"}}],
     "usage": {"prompt_tokens": 12, "completion_tokens": 34, "cost": 0.0056},
@@ -74,7 +75,7 @@ class Connection(unittest.TestCase):
         Stub.status, Stub.wait, Stub.drip = status, wait, drip
         Stub.body = body if isinstance(body, bytes) else json.dumps(body).encode()
         messages = [{"role": "user", "content": "“King’s Landing”"}]
-        request = Request("judge_a", "maker/model", messages, 77, timeout, JUDGE_FORMAT)
+        request = Request("judge_a", "maker/model", messages, 77, timeout, JUDGE_FORMAT, Price(0.15e-6, 0.47e-6))
         return OpenRouter(KEY, self.url)(request)
 
     def test_sends_what_the_role_was_given(self):
@@ -84,6 +85,11 @@ class Connection(unittest.TestCase):
         self.assertEqual((body["model"], body["max_tokens"]), ("maker/model", 77))
         self.assertEqual(body["messages"], [{"role": "user", "content": "“King’s Landing”"}])
         self.assertEqual(body["response_format"]["json_schema"]["schema"], JUDGE_FORMAT.schema)
+
+    def test_no_host_may_charge_more_than_the_price_we_count_with(self):
+        self.ask()
+        provider = Stub.seen[0][1]["provider"]
+        self.assertEqual(provider, {"require_parameters": True, "max_price": {"prompt": 0.15, "completion": 0.47}})
 
     def test_returns_text_tokens_and_cost(self):
         reply = self.ask()
@@ -128,7 +134,7 @@ class Connection(unittest.TestCase):
             log = []
             client = ModelClient(OpenRouter(KEY, self.url), Settings(), Budget(1.0), log.append)
             with self.subTest(status), self.assertRaises(CallFailed):
-                client.call("judge_a", Settings().judge_model, [{"role": "user", "content": "x"}], 1, JUDGE_FORMAT)
+                client.call("judge_a", HAIKU, [{"role": "user", "content": "x"}], 1, JUDGE_FORMAT)
             self.assertEqual(log[0].cost == 0, free)
 
     def test_the_client_counts_an_unknown_cost_at_its_largest(self):
@@ -137,7 +143,7 @@ class Connection(unittest.TestCase):
         log = []
         client = ModelClient(OpenRouter(KEY, self.url), Settings(), Budget(1.0), log.append)
         with self.assertRaises(CallFailed):
-            client.call("judge_a", Settings().judge_model, [{"role": "user", "content": "x"}], 1, JUDGE_FORMAT)
+            client.call("judge_a", HAIKU, [{"role": "user", "content": "x"}], 1, JUDGE_FORMAT)
         self.assertGreater(log[0].cost, 0)
 
 

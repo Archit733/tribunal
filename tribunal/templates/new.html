@@ -4,6 +4,13 @@
 <h1>Start a run</h1>
 {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
 <form method="post" action="/runs">
+<fieldset>
+<legend>Who plays the seven roles?</legend>
+{% for version in versions.values() %}
+<label class="option"><input type="radio" name="version" value="{{ version.id }}" required{% if version.id == chosen %} checked{% endif %}> {{ version.name }}</label>
+{% endfor %}
+</fieldset>
+<p class="hint">The charge sheet, the profiles and every rule are the same in both. Only the models differ.</p>
 <label for="sheet">Charge sheet</label>
 <p class="hint" id="sheet-hint">This is the official sheet. You can run it as it is, or edit it: the run is then labelled “Edited charge sheet”. Keep the headings and field names. The limit is {{ "{:,}".format(limit) }} characters.</p>
 <textarea id="sheet" name="sheet" rows="22" aria-describedby="sheet-hint" required>

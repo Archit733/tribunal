@@ -16,7 +16,7 @@ from tribunal.roles import ADVOCATES, JUDGES, official_sheet
 from tribunal.workflow import COMPLETE
 
 EVERYONE = [role.id for role in ADVOCATES + JUDGES]
-SAVED_RUN = "docs/runs/third-real-run.json"
+SAVED_RUN = "docs/runs/second-real-run.json"
 
 
 def ruling(principle="p", verdict="JUSTIFIED"):

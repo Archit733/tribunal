@@ -18,6 +18,7 @@ from markupsafe import Markup, escape
 from tribunal.outputs import VERDICTS
 from tribunal.roles import ADVOCATES, JUDGES, official_sheet
 from tribunal.service import Refused, Tribunal
+from tribunal.settings import VERSIONS
 from tribunal.store import INTERRUPTED, RUNNING, Reading, StoredRun
 from tribunal.workflow import FAILED, INCOMPLETE
 
@@ -45,7 +46,8 @@ def create_app(tribunal: Tribunal) -> FastAPI:
     app.mount("/static", StaticFiles(directory=HERE / "static"), name="static")
     pages = Jinja2Templates(directory=HERE / "templates")
     pages.env.filters["sheet"] = sheet_as_html
-    pages.env.globals.update(advocates=ADVOCATES, judges=JUDGES, verdicts=VERDICTS, max_reason=MAX_REASON)
+    pages.env.globals.update(
+        versions=VERSIONS, advocates=ADVOCATES, judges=JUDGES, verdicts=VERDICTS, max_reason=MAX_REASON)
 
     @app.middleware("http")
     async def guard(request: Request, call_next: Callable[[Request], Awaitable[Response]]) -> Response:
@@ -88,20 +90,21 @@ def create_app(tribunal: Tribunal) -> FastAPI:
     def home(request: Request) -> Response:
         return pages.TemplateResponse(request, "home.html", {"examples": tribunal.store.examples()})
 
-    def form(request: Request, sheet: str, error: str = "", status: int = 200) -> Response:
-        limit = tribunal.settings.max_sheet_characters
-        return pages.TemplateResponse(request, "new.html", {"sheet": sheet, "error": error, "limit": limit}, status)
+    def form(request: Request, sheet: str, error: str = "", status: int = 200, chosen: str = "") -> Response:
+        return pages.TemplateResponse(request, "new.html", {
+            "sheet": sheet, "error": error, "limit": tribunal.settings.max_sheet_characters, "chosen": chosen,
+        }, status)
 
     @app.get("/new")
     def new(request: Request) -> Response:
         return form(request, official_sheet())
 
     @app.post("/runs")
-    def start(request: Request, code: Text = "", sheet: Text = "") -> Response:
+    def start(request: Request, code: Text = "", sheet: Text = "", version: Text = "") -> Response:
         try:
-            run_id = tribunal.start(code, sheet)
+            run_id = tribunal.start(code, sheet, version)
         except Refused as error:
-            return form(request, sheet, str(error), error.status)
+            return form(request, sheet, str(error), error.status, version)
         return RedirectResponse(f"/runs/{run_id}", 303)
 
     @app.get("/runs/{run_id}")

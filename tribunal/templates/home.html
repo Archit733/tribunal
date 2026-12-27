@@ -9,11 +9,11 @@
 <section>
 <h2>Read an example</h2>
 {% if examples %}
-<p>A finished run, open to everyone.</p>
+<p>Finished runs, open to everyone. The case is the same in both versions. Only the AI models differ.</p>
 <ul class="examples">
 {% for example in examples %}
 <li><a class="button" href="/runs/{{ example.id }}">Open example {{ loop.index }}</a>
-<small>Run on {{ example.created_at.strftime("%-d %B %Y") }}{% if example.edited %} · Edited charge sheet{% endif %}</small></li>
+<small>{{ versions[example.version].name }} · Run on {{ example.created_at.strftime("%-d %B %Y") }}{% if example.edited %} · Edited charge sheet{% endif %}</small></li>
 {% endfor %}
 </ul>
 {% else %}
@@ -22,7 +22,7 @@
 </section>
 <section>
 <h2>Start a new run</h2>
-<p>You need an access code, because each run costs money. It takes about a minute.</p>
+<p>You need an access code, because each run costs money. It takes one to two minutes.</p>
 <p><a class="button second" href="/new">Start a run with a code</a></p>
 </section>
 </div>

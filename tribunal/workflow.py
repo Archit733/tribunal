@@ -64,24 +64,24 @@ def retry_judge(result: RunResult, role_id: str, client: ModelClient) -> RunResu
 
 
 def _ask_advocate(role: Role, sheet: str, client: ModelClient) -> Outcome:
-    return _ask(role, client, client.settings.advocate_model, lambda: advocate_messages(role, sheet), ADVOCATE_FORMAT)
+    return _ask(role, client, lambda: advocate_messages(role, sheet), ADVOCATE_FORMAT)
 
 
 def _ask_judge(role: Role, result: RunResult, client: ModelClient) -> Outcome:
     # Only the arguments are taken from the result, never its rulings.
     arguments = {role_id: outcome.output for role_id, outcome in result.arguments.items() if outcome.output}
     return _ask(
-        role, client, client.settings.judge_model, lambda: judge_messages(role, result.sheet, arguments), JUDGE_FORMAT
+        role, client, lambda: judge_messages(role, result.sheet, arguments), JUDGE_FORMAT
     )
 
 
 def _ask(
     role: Role,
     client: ModelClient,
-    model: str,
     build: Callable[[], Messages],
     output_format: Format,
 ) -> Outcome:
+    model = client.settings.version.models[role.id]
     reason = ""
     for attempt in range(1, ATTEMPTS + 1):
         try:

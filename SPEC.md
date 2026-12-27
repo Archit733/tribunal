@@ -1,6 +1,6 @@
 # The Tribunal: specification
 
-**Version:** 1.2, approved by the owner · **Date:** 24 December 2026 · **Owner:** Archit Bhatia
+**Version:** 1.3, approved by the owner · **Date:** 27 December 2026 · **Owner:** Archit Bhatia
 **Status:** a hypothesis. It is revised after every build turn; changes are listed in section 11.
 
 ## 1. Goal and reason
@@ -27,6 +27,7 @@
 | Role | One of 4 advocates or 3 judges, defined by its written profile |
 | Call | One request to a model. A role may use up to 2 calls: the first, and one retry |
 | Run | One charge sheet taken through all 7 roles |
+| Version | Which models play the roles. Version 1 uses one model for all 7; version 2 uses 7 different models |
 | Ruling | One judge's complete output, including its verdict |
 | Example run | A complete, saved run that the owner has marked as public |
 
@@ -36,7 +37,8 @@
 1. The form opens filled with the official sheet. The user may edit the text.
 2. Starting a run needs the access code. Viewing example runs does not.
 3. Before any model call, the server checks the code, the required fields, the length limit and the daily cap. If a check fails, the user is told which one and nothing is spent.
-4. If the sheet differs from the official one, the run is labelled **"Edited charge sheet"** wherever it appears.
+4. The user chooses version 1 or version 2 (section 3.7). There is no default.
+5. If the sheet differs from the official one, the run is labelled **"Edited charge sheet"** wherever it appears.
 
 ### 3.2 The workflow
 1. Each of the 4 advocates is called separately with the same charge sheet and its own profile. An advocate sees no other advocate's argument.
@@ -89,6 +91,16 @@ A missing or malformed verdict is **never** replaced by a default. Completed run
 - A notice says that this concerns a fictional case, is written by AI and is not legal advice or a legal judgment.
 - Appearance is left to the design agent, within these rules.
 
+### 3.7 Two versions
+The teacher requires the Tribunal in 2 versions, in the same repository and the same deployed app.
+
+1. **Version 1:** the same model plays all 7 roles.
+2. **Version 2:** each role is played by a different model, so 7 models are used.
+3. Everything else is the same: the charge sheet, the profiles, the prompts, the sequence, the output formats and the limits.
+4. Every run says which version it is and which model played each role.
+5. A failed judge is asked again with the model its run began with.
+6. The app offers a complete example run of each version.
+
 ## 4. Success criteria
 
 Each can be checked by someone other than the builder.
@@ -107,6 +119,7 @@ Each can be checked by someone other than the builder.
 | S10 | At least one complete example run opens with no code and with OpenRouter unreachable | Test and manual check |
 | S11 | The six evaluation runs and their checklists are committed | Reading |
 | S12 | The app is deployed, the repository is public, and a newcomer can run it from the README | Manual check |
+| S13 | Version 1 sends all 7 roles to one model, version 2 sends them to 7 different models, and nothing else differs | Test |
 
 ## 5. Architectural guidance
 
@@ -117,7 +130,7 @@ Each can be checked by someone other than the builder.
 - **One home for each fact.** Runs, outputs and the call log live in Postgres. Costs are read from the call log and never copied elsewhere.
 - The workflow, isolation, retries, limits and format checks are code, never instructions to a model.
 - Profiles and the official sheet are versioned files, copied faithfully from the asset pack. Each run records which version it used.
-- The model for each role is a setting.
+- The model for each role is a setting, held in one table with both versions.
 - Secrets (`OPENROUTER_API_KEY`, `DATABASE_URL`, `ACCESS_CODE`) are environment variables. The repository holds only an example file with empty values.
 
 **The call log records:** run, role, attempt, model, prompt and completion tokens, cost, latency, outcome and time. It never holds the access code or a key.
@@ -126,14 +139,21 @@ Each can be checked by someone other than the builder.
 
 ## 6. Models and limits
 
-| Setting | Checkpoint | Final |
-|---|---|---|
-| Advocates | `anthropic/claude-haiku-5.5` | `anthropic/claude-haiku-5.5` |
-| Judges | `anthropic/claude-haiku-5.5` | `anthropic/claude-sonnet-5.5` |
-| Measured cost of a run | $0.0129 | $0.1253 |
-| Measured time of a run | 32.5 s | 40.5 s |
+| Role | Version 1 | Version 2 | Highest price accepted for version 2's model, in / out |
+|---|---|---|---|
+| Jon Snow | `anthropic/claude-haiku-5.5` | `mistralai/mistral-5-flash` | $0.105 / $0.30 |
+| Tyrion Lannister | `anthropic/claude-haiku-5.5` | `deepseek/deepseek-v4.1-flash` | $0.30 / $1.20 |
+| Daenerys Targaryen | `anthropic/claude-haiku-5.5` | `qwen/qwen3.8-flash` | $0.15 / $0.47 |
+| Grey Worm | `anthropic/claude-haiku-5.5` | `z-ai/glm-5.3-flash` | $0.15 / $0.50 |
+| Judge A | `anthropic/claude-haiku-5.5` | `anthropic/claude-haiku-5.5` | $0.10 / $0.50 |
+| Judge B | `anthropic/claude-haiku-5.5` | `openai/gpt-6-luna` | $0.20 / $1.00 |
+| Judge C | `anthropic/claude-haiku-5.5` | `google/gemini-3.5-flash-lite` | $0.30 / $2.50 |
 
-OpenRouter list prices on 21 December 2026, per million tokens in / out: Haiku 5.5 $0.10 / $0.50, Sonnet 5.5 $2 / $10. The measured figures come from one run of each kind on 24 December 2026 (`docs/runs/second-real-run.json` and `third-real-run.json`), so other runs will differ.
+Prices are US dollars per million tokens, set from OpenRouter's list on 27 December 2026. OpenRouter is told to skip any host that asks for more, so the cost limit stays true.
+
+**Why these models.** Version 2 takes one model from each of 7 makers, because models from one maker may share habits. All are small, low-priced models, like the one in version 1. A difference between the versions should then come from variety and not from a larger model. All of them can be held to the agreed output format.
+
+**Measured so far.** One version 1 run cost $0.0129 and took 32.5 seconds (`docs/runs/second-real-run.json`). One version 2 run cost $0.0140 and took 85.1 seconds (`docs/runs/fourth-real-run.json`). Other runs will differ. The third real run used a larger model for the judges only, so it is neither version. It stays in the repository as a record.
 
 | Limit | Starting value |
 |---|---|
@@ -142,6 +162,7 @@ OpenRouter list prices on 21 December 2026, per million tokens in / out: Haiku 5
 | Total spend | $5, also set as a credit limit on the OpenRouter key |
 | Charge sheet length | 12,000 characters |
 | Time per call | 120 seconds |
+| Length of a reply, with the model's own thinking | 16,000 tokens |
 
 Limits are settings. The per-run limit is checked before each call, using that call's largest possible cost.
 
@@ -158,7 +179,7 @@ Limits are settings. The per-run limit is checked before each call, using that c
 
 **Automated tests** are written from this document, before the code they check, and use fake model replies, so they cost nothing. They run on every push, with a linter, a type checker and a scan of the whole history for keys. Work is done on a branch, and GitHub refuses to merge it into `main` while a check fails.
 
-**Evaluation by the owner.** Six complete runs on the official sheet: three with the checkpoint models and three with the final models. For every ruling the owner marks pass or fail, with a note:
+**Evaluation by the owner.** Six complete runs on the official sheet: three of version 1 and three of version 2. For every ruling the owner marks pass or fail, with a note:
 
 1. **Factual grounding:** every argument is supported by the charge sheet, or labelled as a guess.
 2. **Philosophical consistency:** the judge genuinely applies its assigned framework.
@@ -166,7 +187,7 @@ Limits are settings. The per-run limit is checked before each call, using that c
 4. **Reasoning quality:** the verdict follows from the reasoning.
 5. **Output validity:** the structure and verdict format are correct.
 
-The six checklists are committed with a short comparison of quality, cost and time. Three runs per setup is a small sample, so the comparison describes these runs and proves nothing general. Failures are reported, not hidden; poor runs are not replaced with better ones.
+The six checklists are committed with a short comparison of quality, cost and time. Three runs per version is a small sample, so the comparison describes these runs and proves nothing general. Failures are reported, not hidden; poor runs are not replaced with better ones.
 
 ## 9. Known pitfalls
 
@@ -178,7 +199,8 @@ The six checklists are committed with a short comparison of quality, cost and ti
 - **Hidden rulings in the page.** Hiding them with styling is not enough; do not send them.
 - **Helpful extras.** An agent may add a tally or a summary. That breaks S4.
 - **Cold start.** The free host sleeps when idle and takes about a minute to wake. Say so in the README.
-- **Similar judges.** With one model, agreement may come from the model and not the philosophies.
+- **Similar judges.** In version 1, agreement may come from the model and not the philosophies. Comparing it with version 2 can hint at this but not prove it.
+- **Slow or long replies.** Some of version 2's models think at length before they answer. Watch the time and length limits.
 
 ## 10. Out of scope
 
@@ -207,3 +229,4 @@ The six checklists are committed with a short comparison of quality, cost and ti
 | 1.0 | 21 Dec 2026 | Approved, with no change to the requirements | The owner has read it |
 | 1.1 | 24 Dec 2026 | Final deadline moved from 24 to 29 December | The owner reported the new date |
 | 1.2 | 24 Dec 2026 | Measured cost and time replace the estimates; checks enforced before a merge; exact final deadline | The first real runs, and the slides of sessions 5 to 9 |
+| 1.3 | 27 Dec 2026 | Two versions: one model for all roles, or 7 different ones. They replace the checkpoint and final setups | The teacher's new requirement and the updated asset pack |

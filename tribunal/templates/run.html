@@ -4,6 +4,7 @@
 {% block head %}{% if run.status == "Running" %}<script src="/static/progress.js" defer></script>{% endif %}{% endblock %}
 {% block main %}
 <h1>Was Jon Snow justified in killing Daenerys Targaryen?</h1>
+<p class="label">{{ versions[run.version].name }}</p>
 {% if run.edited %}<p class="label">Edited charge sheet</p>{% endif %}
 {% if problem %}<p class="problem">{{ problem }}</p>{% endif %}
 {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
@@ -11,7 +12,7 @@
 {% if run.status == "Running" %}
 <section id="progress" data-address="/runs/{{ run.id }}/progress" data-decided="{{ "yes" if reading else "no" }}">
 <h2 id="stage">The agents are at work</h2>
-<p id="news" role="status">This takes about a minute. You can leave this page and come back to its address.</p>
+<p id="news" role="status">This takes one to two minutes. You can leave this page and come back to its address.</p>
 <ul class="roles">
 {% for role in advocates + judges %}
 <li><span>{{ mark(role.id) }}{{ role.name }} <small>{{ role.side }}</small></span> <b data-role="{{ role.id }}" data-state="{{ states[role.id] }}">{{ states[role.id] }}</b></li>
@@ -50,6 +51,7 @@
 {% set outcome = outcomes.get(judge.id) %}
 <article class="ruling">
 {{ mark(judge.id) }}<h2>{{ judge.name }} <small>{{ judge.side }}</small></h2>
+<p class="model">Played by {{ run.models[judge.id] }}</p>
 {% if run.retrying == judge.id %}
 <p>This judge is being asked again.</p>
 {% elif outcome and outcome.output %}
@@ -91,6 +93,7 @@
 <summary>{{ mark(advocate.id) }}{{ advocate.name }} <small>{{ advocate.side }}</small>{% if not outcome or outcome.failed %} <b class="bad">{{ states[advocate.id] }}</b>{% endif %}</summary>
 {% if outcome and outcome.output %}
 {% set argument = outcome.output %}
+<p class="model">Played by {{ run.models[advocate.id] }}</p>
 <p><b>{{ argument.position }}</b></p>
 <ol>{% for item in argument.argument %}<li>{{ item.point }} <span class="fact">Fact: {{ item.fact }}</span></li>{% endfor %}</ol>
 <h3>Strongest point against</h3>

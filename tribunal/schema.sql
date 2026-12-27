@@ -3,8 +3,8 @@ CREATE TABLE IF NOT EXISTS runs (
     sheet text NOT NULL,
     edited boolean NOT NULL,
     case_version text NOT NULL,
-    advocate_model text NOT NULL,
-    judge_model text NOT NULL,
+    version text NOT NULL,
+    models json NOT NULL, -- the model of each role
     cost_limit double precision NOT NULL,
     status text NOT NULL,
     retrying text, -- the judge being asked again, if any

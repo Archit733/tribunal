@@ -111,8 +111,8 @@ class WebTest(unittest.TestCase):
         _Current.app = create_app(self.tribunal)
         self.visitor = Browser(self.port)
 
-    def start(self, sheet=None, code=CODE):
-        return self.visitor.post("/runs", code=code, sheet=sheet or official_sheet())
+    def start(self, sheet=None, code=CODE, version="one"):
+        return self.visitor.post("/runs", code=code, sheet=sheet or official_sheet(), version=version)
 
     def finished_run(self, provider=None, sheet=None):
         if provider:
