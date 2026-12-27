@@ -160,7 +160,7 @@ Model: `anthropic/claude-haiku-5.5`
 
 **Verdict: NOT JUSTIFIED**
 
-- Factual grounding: pass · Note:
+- Factual grounding: fail · Note: "would weaken the institutions that protect people over time" is an unlabelled prediction.
 - Philosophical consistency: pass · Note:
 - Strongest objection: pass · Note:
 - Reasoning quality: pass · Note:
