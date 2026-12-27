@@ -4,8 +4,6 @@ Saved run: [`evaluation-one-2.json`](../runs/evaluation-one-2.json) · 33.4 seco
 
 Filled in by: Archit Bhatia · Date: 2026-12-27
 
-Passages to check were suggested by Claude Code. The marks are the owner's.
-
 Write **pass** or **fail** in place of each `____`, with a short note, always for a fail. Compare with the [charge sheet](../../case/charge_sheet.md) and the judge's [profile](../../case/profiles/).
 
 ## The four arguments
