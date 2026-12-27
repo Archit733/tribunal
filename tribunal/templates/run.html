@@ -12,7 +12,7 @@
 {% if run.status == "Running" %}
 <section id="progress" data-address="/runs/{{ run.id }}/progress" data-decided="{{ "yes" if reading else "no" }}">
 <h2 id="stage">The agents are at work</h2>
-<p id="news" role="status">This takes about a minute. You can leave this page and come back to its address.</p>
+<p id="news" role="status">This takes one to two minutes. You can leave this page and come back to its address.</p>
 <ul class="roles">
 {% for role in advocates + judges %}
 <li><span>{{ mark(role.id) }}{{ role.name }} <small>{{ role.side }}</small></span> <b data-role="{{ role.id }}" data-state="{{ states[role.id] }}">{{ states[role.id] }}</b></li>

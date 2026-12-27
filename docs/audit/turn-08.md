@@ -33,16 +33,28 @@ The agent read the updated asset pack on the course site and compared it with th
 | In a browser, with stand-in replies | A version 2 run with a failed judge on a wide screen; the form on a wide and a narrow one |
 | `render.yaml` against Render's published format | Valid |
 | The app on the owner's computer with the Neon database | Pages and the example open. Checked before the two versions were added |
-| Real model calls | None. Nothing was spent |
+| Real model calls | One version 2 run: complete, $0.0140, 85.1 seconds, no retries |
 
 One new test failed at first through its own fault: it compared the full prompts, but each call marks its data with a new random number.
 
+## The first real version 2 run
+
+Saved in `docs/runs/fourth-real-run.json` and used as the public example of version 2. All seven models kept to the output format at the first attempt. All three judges ruled NOT JUSTIFIED, as they did in the one version 1 run made with the same prompts. One run of each version proves nothing about the difference.
+
+Read by the agent against the charge sheet. These faults were left in the run, not hidden:
+
+- Jon and Grey Worm both say Daenerys was "unarmed". The sheet does not say so.
+- Tyrion says the city was burned "on the same day" and that he "betrayed Varys". The sheet says neither.
+- Judge C gives the shortest and thinnest ruling, and its doubt says only that the killing "could be seen as" limited, not that the verdict would flip.
+- Daenerys's model took 73.9 seconds, against a limit of 120 for a call. A slower day could cost it a retry.
+
+The owner's own checklists are separate from these notes.
+
 ## Not done
 
-- Version 2 has not run with real models. Whether all seven keep to the output format is not known yet.
 - Deployment, and the live prompt injection test.
 - The reviewer has not read this change.
 
 ## Owner's decision
 
-Pending review.
+**Approved on 27 December 2026.** The owner was asked to approve spec 1.3, the seven models, one real run, and the push and merge if it succeeded, and replied: "Approve and run".

@@ -15,9 +15,9 @@ It is made for ethics students who want to see how different principles handle t
 | Official charge sheet and the seven agent profiles | Done |
 | Checks that refuse any advocate or judge reply in the wrong format | Done |
 | Running the seven agents in order, kept apart, with retries and a cost limit | Done |
-| Connection to real AI models through OpenRouter | Done, with [three real runs](docs/runs/) so far |
+| Connection to real AI models through OpenRouter | Done, with [four real runs](docs/runs/) so far |
 | Web pages, saved runs, access code, spending limits and an example run | Done |
-| Two versions: one model for all roles, or seven different ones | Built and tested with stand-in replies. Version 2 has not run with real models yet |
+| Two versions: one model for all roles, or seven different ones | Done. Version 2 has had one real run so far |
 | The deployed app | Not done yet |
 
 ## Set it up
@@ -61,7 +61,7 @@ Work on a branch and open a pull request. GitHub runs the same checks and refuse
 
 ## Run the case once from the command line
 
-This spends a little OpenRouter credit: a version 1 run cost about one cent. A run cannot pass $0.40.
+This spends a little OpenRouter credit: a run of either version cost about one cent. A run cannot pass $0.40.
 
 1. Create a key at [openrouter.ai](https://openrouter.ai), with a credit limit on it.
 2. Put it in a file named `.env` in this folder, as `OPENROUTER_API_KEY=your-key`. Git ignores this file.
@@ -81,6 +81,7 @@ Put two more lines in `.env`: `DATABASE_URL`, the address of a Postgres database
 
 ```bash
 .venv/bin/python -m tribunal.examples add docs/runs/second-real-run.json
+.venv/bin/python -m tribunal.examples add docs/runs/fourth-real-run.json
 .venv/bin/python -m tribunal.server
 ```
 

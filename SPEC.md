@@ -1,6 +1,6 @@
 # The Tribunal: specification
 
-**Version:** 1.3, waiting for the owner's approval · **Date:** 27 December 2026 · **Owner:** Archit Bhatia
+**Version:** 1.3, approved by the owner · **Date:** 27 December 2026 · **Owner:** Archit Bhatia
 **Status:** a hypothesis. It is revised after every build turn; changes are listed in section 11.
 
 ## 1. Goal and reason
@@ -153,7 +153,7 @@ Prices are US dollars per million tokens, set from OpenRouter's list on 27 Decem
 
 **Why these models.** Version 2 takes one model from each of 7 makers, because models from one maker may share habits. All are small, low-priced models, like the one in version 1. A difference between the versions should then come from variety and not from a larger model. All of them can be held to the agreed output format.
 
-**Measured so far.** One version 1 run cost $0.0129 and took 32.5 seconds (`docs/runs/second-real-run.json`). Version 2 has not been run yet. The third real run used a larger model for the judges only, so it is neither version. It stays in the repository as a record.
+**Measured so far.** One version 1 run cost $0.0129 and took 32.5 seconds (`docs/runs/second-real-run.json`). One version 2 run cost $0.0140 and took 85.1 seconds (`docs/runs/fourth-real-run.json`). Other runs will differ. The third real run used a larger model for the judges only, so it is neither version. It stays in the repository as a record.
 
 | Limit | Starting value |
 |---|---|

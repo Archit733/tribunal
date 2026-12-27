@@ -43,6 +43,7 @@ def main():
     store = Store(database_url())
     store.create_tables()
     add_example(store, "docs/runs/second-real-run.json")
+    add_example(store, "docs/runs/fourth-real-run.json")
     provider = Pretend({"judge_b": ["not the agreed format", "still not"]})
     app = create_app(Tribunal(store, provider, Settings(), CODE))
     print(f"Open http://127.0.0.1:8000 and use the access code: {CODE}", flush=True)
