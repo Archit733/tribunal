@@ -17,9 +17,9 @@ It is made for ethics students who want to see how different principles handle t
 | Official charge sheet and the seven agent profiles | Done |
 | Checks that refuse any advocate or judge reply in the wrong format | Done |
 | Running the seven agents in order, kept apart, with retries and a cost limit | Done |
-| Connection to real AI models through OpenRouter | Done, with [four real runs](docs/runs/) so far |
+| Connection to real AI models through OpenRouter | Done, with [eight real runs](docs/runs/) |
 | Web pages, saved runs, access code, spending limits and an example run | Done |
-| Two versions: one model for all roles, or seven different ones | Done. Version 2 has had one real run so far |
+| Two versions: one model for all roles, or seven different ones | Done, with three real runs of each to compare |
 | The deployed app | Done: <https://tribunal-3d87.onrender.com> |
 
 ## Set it up
@@ -100,6 +100,7 @@ A run cannot pass $0.40, whichever version you choose. The app allows 5 runs a d
 | [`docs/audit/`](docs/audit/) | One record per build turn: the instruction, the commits, the checks and the owner's decision |
 | [`LESSONS.md`](LESSONS.md) | Rules added when the agent has to be corrected |
 | [`.claude/`](.claude/) | A reviewer agent that reads a finished branch and reports, but cannot edit |
+| [`docs/evaluation/`](docs/evaluation/) | Six runs checked by hand, and the two versions compared |
 | [`docs/runs/`](docs/runs/) | Saved real runs, exactly as the models returned them |
 | [`case/`](case/) | The charge sheet and the seven profiles |
 | [`tribunal/`](tribunal/) | The application code |

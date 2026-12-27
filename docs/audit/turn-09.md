@@ -20,9 +20,16 @@ The owner signed in to Render, typed in the three secret values and started the 
 
 These checks left two test verdicts in the database. They are visible to nobody.
 
+## The evaluation runs
+
+The owner replied "Run all four" to a request for two more runs of each version. All four completed, for $0.0558 in total. None was repeated or left out. With the two public examples there are now three runs of each version. The measurements are in [`docs/evaluation/comparison.md`](../evaluation/comparison.md).
+
+The agent built the six checklist forms from the saved files. It left every mark empty, because the marks are the owner's own judgment.
+
 ## Not done
 
-- A run started on the live app, the prompt injection test, and the six evaluation runs with their checklists.
+- A run started on the live app, and the prompt injection test.
+- The owner's marks in the six checklists, and the part of the comparison that depends on them.
 
 ## Owner's decision
 
