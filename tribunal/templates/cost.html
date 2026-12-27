@@ -2,6 +2,7 @@
 {% block title %}Cost of this run · The Tribunal{% endblock %}
 {% block main %}
 <h1>What this run cost</h1>
+<p class="label">{{ versions[run.version].name }}</p>
 {% if run.edited %}<p class="label">Edited charge sheet</p>{% endif %}
 <p><a href="/runs/{{ run.id }}">Back to the run</a></p>
 <div class="wide">

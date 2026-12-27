@@ -33,8 +33,8 @@ class StoredRun:
     sheet: str
     edited: bool
     case_version: str
-    advocate_model: str
-    judge_model: str
+    version: str
+    models: Mapping[str, str]  # the model of each role
     cost_limit: float
     status: str
     retrying: str | None
@@ -75,9 +75,10 @@ class Store:
             if today["runs"] >= settings.runs_per_day:
                 raise OverDailyLimit
             connection.execute("""
-                INSERT INTO runs (id, sheet, edited, case_version, advocate_model, judge_model, cost_limit, status)
+                INSERT INTO runs (id, sheet, edited, case_version, version, models, cost_limit, status)
                 VALUES (%s, %s, %s, %s, %s, %s, %s, %s)""", (
-                run_id, sheet, edited, case_version, settings.advocate_model, settings.judge_model,
+                run_id, sheet, edited, case_version, settings.version.id,
+                json.dumps(dict(settings.version.models)),
                 settings.run_cost_limit, RUNNING,
             ))
             self._check_total(connection, settings.total_cost_limit)
@@ -167,7 +168,7 @@ class Store:
     def examples(self) -> list[dict[str, Any]]:
         with self._connect() as connection:
             return connection.execute("""
-                SELECT id, edited, advocate_model, judge_model, created_at FROM runs
+                SELECT id, edited, version, created_at FROM runs
                 WHERE is_example ORDER BY created_at""").fetchall()
 
     def mark_example(self, run_id: str, complete: str) -> bool:
@@ -180,11 +181,11 @@ class Store:
         """Save a finished run from a file. Adding the same one again changes nothing."""
         with self._connect() as connection:
             added = connection.execute("""
-                INSERT INTO runs (id, sheet, edited, case_version, advocate_model, judge_model, cost_limit, status,
+                INSERT INTO runs (id, sheet, edited, case_version, version, models, cost_limit, status,
                                   is_example, imported, created_at)
                 VALUES (%s, %s, %s, %s, %s, %s, %s, %s, true, true, %s) ON CONFLICT DO NOTHING""", (
-                run.id, run.sheet, run.edited, run.case_version, run.advocate_model, run.judge_model, run.cost_limit,
-                run.status, run.created_at,
+                run.id, run.sheet, run.edited, run.case_version, run.version, json.dumps(dict(run.models)),
+                run.cost_limit, run.status, run.created_at,
             ))
             if added.rowcount:
                 for role_id, outcome in run.outcomes.items():

@@ -4,6 +4,8 @@ Was Jon Snow justified in killing Daenerys Targaryen?
 
 The Tribunal is a web application, now being built, that puts this one hard decision before a panel of AI agents. Four advocates argue the case, two on each side. Three judges, with profiles based on Kant, Mill and Arendt, then rule separately. Their verdicts appear side by side and are never combined, because **the final judgment stays with the user**.
 
+The Tribunal comes in **two versions**. In version 1, one AI model plays all seven roles. In version 2, seven different models play them. Everything else is the same, so the two can be compared. [`SPEC.md`](SPEC.md#6-models-and-limits) lists the models.
+
 It is made for ethics students who want to see how different principles handle the same facts.
 
 ## What works today
@@ -15,6 +17,7 @@ It is made for ethics students who want to see how different principles handle t
 | Running the seven agents in order, kept apart, with retries and a cost limit | Done |
 | Connection to real AI models through OpenRouter | Done, with [three real runs](docs/runs/) so far |
 | Web pages, saved runs, access code, spending limits and an example run | Done |
+| Two versions: one model for all roles, or seven different ones | Built and tested with stand-in replies. Version 2 has not run with real models yet |
 | The deployed app | Not done yet |
 
 ## Set it up
@@ -58,17 +61,17 @@ Work on a branch and open a pull request. GitHub runs the same checks and refuse
 
 ## Run the case once from the command line
 
-This spends a little OpenRouter credit: the first run cost under one cent. A run cannot pass $0.40.
+This spends a little OpenRouter credit: a version 1 run cost about one cent. A run cannot pass $0.40.
 
 1. Create a key at [openrouter.ai](https://openrouter.ai), with a credit limit on it.
 2. Put it in a file named `.env` in this folder, as `OPENROUTER_API_KEY=your-key`. Git ignores this file.
 3. Run:
 
 ```bash
-.venv/bin/python -m tribunal my-run.json
+.venv/bin/python -m tribunal my-run.json --version one
 ```
 
-To give the judges a stronger model, add `--judges anthropic/claude-sonnet-5.5`.
+For seven different models, use `--version seven`.
 
 The four arguments, three rulings and the cost of every call are saved in `my-run.json`.
 
@@ -77,13 +80,13 @@ The four arguments, three rulings and the cost of every call are saved in `my-ru
 Put two more lines in `.env`: `DATABASE_URL`, the address of a Postgres database, and `ACCESS_CODE`, a long code of your own that lets people start runs. [`.env.example`](.env.example) shows all three names. Then:
 
 ```bash
-.venv/bin/python -m tribunal.examples add docs/runs/third-real-run.json
+.venv/bin/python -m tribunal.examples add docs/runs/second-real-run.json
 .venv/bin/python -m tribunal.server
 ```
 
-Three optional settings are read from the environment: `JUDGE_MODEL`, `HOST` and `PORT`.
+Two optional settings are read from the environment: `HOST` and `PORT`.
 
-The judges use Claude Sonnet 5.5, so a run costs about $0.13. The app allows 5 runs a day and $5 in total.
+A run cannot pass $0.40, whichever version you choose. The app allows 5 runs a day and $5 in total.
 
 ## Find your way around
 

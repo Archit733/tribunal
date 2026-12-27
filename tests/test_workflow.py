@@ -174,10 +174,6 @@ class CostLimits(WorkflowTest):
         self.assertEqual(len(self.provider.sent_to("judge_b")), 2)
         self.assertIn("cost limit", retried.rulings["judge_b"].reason)
 
-    def test_a_default_run_with_strong_judges_fits_the_limit(self):
-        settings = dataclasses.replace(Settings(), judge_model="anthropic/claude-sonnet-5.5")
-        self.assertEqual(self.start(settings=settings).status, COMPLETE)
-
     def test_a_call_with_unknown_cost_counts_at_its_largest(self):
         self.start({"judge_a": [TimeoutError()]})
         timed_out = next(record for record in self.log if record.outcome != "ok")
@@ -195,7 +191,7 @@ class TheCallLog(WorkflowTest):
         self.start()
         record = self.log[0]
         self.assertEqual((record.prompt_tokens, record.completion_tokens, record.outcome), (100, 50, "ok"))
-        self.assertEqual(record.model, Settings().advocate_model)
+        self.assertEqual(record.model, "anthropic/claude-haiku-5.5")
         self.assertGreaterEqual(record.latency, 0)
         self.assertTrue(record.time)
 

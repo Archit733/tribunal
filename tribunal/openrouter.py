@@ -27,7 +27,14 @@ class OpenRouter:
                 "type": "json_schema",
                 "json_schema": {"name": request.format.name, "strict": True, "schema": request.format.schema},
             },
-            "provider": {"require_parameters": True},
+            "provider": {
+                "require_parameters": True,
+                # In dollars per million tokens. Rounded, or 0.15 could become 0.15000000000000002.
+                "max_price": {
+                    "prompt": round(request.price.prompt * 1e6, 6),
+                    "completion": round(request.price.completion * 1e6, 6),
+                },
+            },
             "usage": {"include": True},
         }
         return _reply(self._send(json.dumps(body).encode(), request.timeout))

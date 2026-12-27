@@ -16,7 +16,7 @@ from tests.database import database_url
 from tests.fakes import FakeProvider, advocate_reply, judge_reply
 from tribunal.examples import add_example
 from tribunal.service import Tribunal
-from tribunal.settings import FINAL_JUDGE_MODEL, Settings
+from tribunal.settings import Settings
 from tribunal.store import Store
 from tribunal.web import create_app
 
@@ -42,9 +42,9 @@ def main():
     signal.signal(signal.SIGHUP, lambda *_: sys.exit(0))
     store = Store(database_url())
     store.create_tables()
-    add_example(store, "docs/runs/third-real-run.json")
+    add_example(store, "docs/runs/second-real-run.json")
     provider = Pretend({"judge_b": ["not the agreed format", "still not"]})
-    app = create_app(Tribunal(store, provider, Settings(judge_model=FINAL_JUDGE_MODEL), CODE))
+    app = create_app(Tribunal(store, provider, Settings(), CODE))
     print(f"Open http://127.0.0.1:8000 and use the access code: {CODE}", flush=True)
     uvicorn.run(app, port=8000, log_level="warning")
 

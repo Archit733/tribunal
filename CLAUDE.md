@@ -61,7 +61,7 @@ If a second attempt at the same fault fails, stop. Describe the fault and what y
 - Make a run public: `.venv/bin/python -m tribunal.examples add FILE`, or `mark RUN_ID`. It changes the database in `DATABASE_URL`.
 - Run every check, as the commit hook does: `.githooks/pre-commit`
 - Have a finished branch reviewed: `/review-turn`. The reviewer reads and reports but cannot edit; the owner decides what to act on.
-- Run the official case once with real models: `.venv/bin/python -m tribunal FILE`. It spends credit, so ask the owner first. The key is read from `.env`, which must never be printed.
+- Run the official case once with real models: `.venv/bin/python -m tribunal FILE --version one` (or `seven`). It spends credit, so ask the owner first. The key is read from `.env`, which must never be printed.
 
 Add each new command here in the turn that creates it.
 

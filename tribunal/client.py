@@ -9,7 +9,7 @@ from typing import Any
 
 from tribunal.outputs import Format, InvalidOutput
 from tribunal.prompts import Messages
-from tribunal.settings import Settings
+from tribunal.settings import Price, Settings
 
 
 @dataclass(frozen=True)
@@ -20,6 +20,7 @@ class Request:
     max_tokens: int
     timeout: float
     format: Format
+    price: Price  # the most this call may be charged
 
 
 @dataclass(frozen=True)
@@ -100,7 +101,8 @@ class ModelClient:
     ) -> dict[str, Any]:
         """Make one call and return its checked output, or raise CallFailed."""
         request = Request(
-            role_id, model, messages, self.settings.max_reply_tokens, self.settings.call_timeout_seconds, output_format
+            role_id, model, messages, self.settings.max_reply_tokens, self.settings.call_timeout_seconds, output_format,
+            self.settings.prices[model],
         )
         largest = self._largest_cost(request)
         self._budget.reserve(largest)
@@ -135,6 +137,5 @@ class ModelClient:
 
     def _largest_cost(self, request: Request) -> float:
         # A token is at least one byte, so the byte count can never be too low.
-        price = self.settings.prices[request.model]
         prompt_bytes = sum(len(message["content"].encode()) for message in request.messages)
-        return prompt_bytes * price.prompt + request.max_tokens * price.completion
+        return prompt_bytes * request.price.prompt + request.max_tokens * request.price.completion

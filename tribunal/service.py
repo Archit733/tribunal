@@ -10,7 +10,7 @@ from dataclasses import replace
 
 from tribunal.client import Budget, ModelClient, Reply, Request
 from tribunal.roles import ADVOCATES, JUDGES, case_version
-from tribunal.settings import Settings
+from tribunal.settings import VERSIONS, Settings, Version
 from tribunal.sheet import InvalidSheet, prepare_sheet
 from tribunal.store import INTERRUPTED, OverDailyLimit, OverTotalLimit, Store, StoredRun
 from tribunal.workflow import INCOMPLETE, RunResult, retry_judge, run_tribunal
@@ -64,16 +64,19 @@ class Tribunal:
         self._working: set[threading.Thread] = set()
         store.interrupt_running()
 
-    def start(self, code: str, sheet: str) -> str:
+    def start(self, code: str, sheet: str, version_id: str) -> str:
         """Check everything, save the run, begin it in the background and return its id."""
         self._guard.check(code)
+        if version_id not in VERSIONS:
+            raise Refused("Choose which version to run.", 400)
+        settings = replace(self.settings, version=VERSIONS[version_id])
         try:
             sheet, edited = prepare_sheet(sheet, self.settings.max_sheet_characters)
         except InvalidSheet as error:
             raise Refused(str(error), 400) from None
         run_id = secrets.token_urlsafe(16)
         try:
-            self.store.start_run(run_id, sheet, edited, case_version(), self.settings)
+            self.store.start_run(run_id, sheet, edited, case_version(), settings)
         except OverDailyLimit:
             raise Refused(
                 f"The limit of {self.settings.runs_per_day} runs today has been reached. Try again tomorrow, "
@@ -82,7 +85,7 @@ class Tribunal:
             raise self._over_total() from None
 
         def work() -> str:
-            client = self._client(run_id, self.settings, spent=0.0)
+            client = self._client(run_id, settings, spent=0.0)
             result = run_tribunal(sheet, client, lambda role, outcome: self.store.save_outcome(run_id, role, outcome))
             return result.status
 
@@ -103,7 +106,9 @@ class Tribunal:
             run = self.store.run(run_id)
             if run is None:
                 raise LookupError("the run is gone")
-            settings = replace(self.settings, judge_model=run.judge_model, run_cost_limit=run.cost_limit)
+            # The models the run began with, even if the table of versions has changed since.
+            used = Version(run.version, "", run.models)
+            settings = replace(self.settings, version=used, run_cost_limit=run.cost_limit)
             spent = sum(record.cost for record in self.store.calls(run_id))
             result = retry_judge(_result(run), role_id, self._client(run_id, settings, spent))
             self.store.save_outcome(run_id, role_id, result.rulings[role_id])

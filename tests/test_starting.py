@@ -30,7 +30,7 @@ class Starting(WebTest):
     def test_a_wrong_or_missing_code_is_refused(self):
         self.refused(self.start(code="wrong"), "access code")
         self.refused(self.start(code=""), "access code")
-        self.refused(self.visitor.post("/runs", sheet=official_sheet()), "access code")
+        self.refused(self.visitor.post("/runs", sheet=official_sheet(), version="one"), "access code")
 
     def test_a_refused_sheet_keeps_the_users_text_but_not_the_code(self):
         page = self.start("my <b>edited</b> text")
@@ -95,7 +95,7 @@ class DailyLimit(WebTest):
 
         def start():
             try:
-                results.append(self.tribunal.start(CODE, official_sheet()))
+                results.append(self.tribunal.start(CODE, official_sheet(), "one"))
             except Refused:
                 results.append(None)
 
