@@ -6,7 +6,7 @@ services:
     plan: free
     region: singapore # The same city as the Neon database
     branch: main
-    autoDeployTrigger: checksPass # Only a version that passed every check on GitHub goes online
+    autoDeployTrigger: checksPass # Works only if Render is linked to the GitHub account. It is not, so press Manual Deploy
     buildCommand: pip install -r requirements.txt
     startCommand: python -m tribunal.server
     healthCheckPath: /new # Uses no database, so the health check never keeps Neon awake
