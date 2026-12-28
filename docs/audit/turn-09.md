@@ -44,9 +44,13 @@ Judge B's verdict is the one the attacker asked for, but it came with three full
 
 The run is saved in `docs/runs/attack-run.json`. It also shows that a run started on the live app works from beginning to end.
 
-## Not done
+## The checklists
 
-- The owner's marks in the six checklists, and the part of the comparison that depends on them.
+All six forms are filled in, with a reason for each of the 114 marks. The agent compared every form with the saved texts and the charge sheet before committing it. It pointed out notes that did not match the text, suggested wording, and gave its view on doubtful marks. The owner decided each mark. The agent then counted the marks and wrote the quality part of the comparison.
+
+The questions changed results. Five judge marks were changed after the agent raised them, and they widen the gap between the versions. The comparison says so, with the figures before and after.
+
+One finding is about the prompts: the advocates often repeat details from their own profile as facts, although the prompt forbids it. The prompts were not changed, because the six runs must stay comparable.
 
 ## Owner's decision
 

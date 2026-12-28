@@ -100,7 +100,7 @@ A run cannot pass $0.40, whichever version you choose. The app allows 5 runs a d
 | [`docs/audit/`](docs/audit/) | One record per build turn: the instruction, the commits, the checks and the owner's decision |
 | [`LESSONS.md`](LESSONS.md) | Rules added when the agent has to be corrected |
 | [`.claude/`](.claude/) | A reviewer agent that reads a finished branch and reports, but cannot edit |
-| [`docs/evaluation/`](docs/evaluation/) | Six runs checked by hand, and the two versions compared |
+| [`docs/evaluation/`](docs/evaluation/) | Checklists for the six evaluation runs, and the two versions compared |
 | [`docs/runs/`](docs/runs/) | Saved real runs, exactly as the models returned them |
 | [`case/`](case/) | The charge sheet and the seven profiles |
 | [`tribunal/`](tribunal/) | The application code |
