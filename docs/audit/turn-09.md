@@ -1,6 +1,6 @@
 # Turn 9: the app online, and the evaluation
 
-**Started:** 27 December 2026 · **Agent:** Claude Code · **Spec:** 3.7, 5, 7, 8 · **Serves:** S10, S12, and later S7 and S11
+**Dates:** 27 and 28 December 2026 · **Agent:** Claude Code · **Spec:** 3.7, 5, 7, 8 · **Serves:** S10, S12, and later S7 and S11
 
 ## Instruction
 
@@ -80,7 +80,7 @@ The reviewer read this branch, and the work of turns 7 and 8 that no review had 
 |---|---|---|
 | 1 | The records of turns 8 and 9 had no list of commits, and this one lacked the instruction and the checks | Fixed |
 | 2 | `render.yaml` says a version goes online by itself after the checks; this record says it does not | The comment in the file now explains it. The app was made from the public address, so it needs Manual Deploy |
-| 3 | The version 2 forms are dated 27 December, but their marks were saved on the 28th | For the owner to correct or confirm |
+| 3 | The version 2 forms are dated 27 December, but their marks were saved on the 28th | Corrected to 28 December, with the owner's agreement |
 | 4 | A call can outlast its 120 seconds if the provider sends a blank late and then goes silent | Accepted for now. At worst about 240 seconds |
 | 5 | Half of a two-part character in a reply passes the format check and then breaks the run or its page | Accepted for now. Never seen in a real run |
 | 6 | If the database fails just after a reply, that call's cost is not logged and the run stops | Accepted for now. The key's own $5 limit still holds |
@@ -90,4 +90,4 @@ Findings 4 to 7 are real faults in the code. They are left as they are because t
 
 ## Owner's decision
 
-Pending review.
+**Approved on 28 December 2026.** The owner read this record and the comparison, and was asked to approve turn 9, the corrected dates, the push and the merge. The owner replied: "just recheck once. after recheck, approve with correct dates and push but tell me once". The agent rechecked the branch first and found nothing to correct.
