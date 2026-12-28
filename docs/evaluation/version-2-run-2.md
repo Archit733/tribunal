@@ -2,7 +2,7 @@
 
 Saved run: [`evaluation-seven-2.json`](../runs/evaluation-seven-2.json) · 79.3 seconds · $0.0124 · retries: 0
 
-Filled in by: Archit Bhatia · Date: ____
+Filled in by: Archit Bhatia · Date: 2026-12-27
 
 Write **pass** or **fail** in place of each `____`, with a short note, always for a fail. Compare with the [charge sheet](../../case/charge_sheet.md) and the judge's [profile](../../case/profiles/).
 
@@ -31,7 +31,7 @@ Model: `mistralai/mistral-5-flash`
 
 **Closing.** I loved her. I swore loyalty to her, and I deceived someone who trusted me. She was not attacking me, and I gave her no trial and no warning. Tyrion’s warning influenced me, and this killing may have thrown the kingdom into turmoil. I claim no glory and no crown. I saw surrender answered with slaughter, surrendered soldiers executed, mercy refused, and further conquest promised by a woman who still commanded Drogon and her armies. A guess: waiting might have meant more dead civilians. I ask you to weigh that danger against my betrayal, and leave the verdict to you.
 
-- Factual grounding: ____ · Note:
+- Factual grounding: fail · Note: says Tyrion’s warning influenced Jon, though the charge sheet leaves his motive open.
 
 ### Tyrion Lannister (Defence)
 
@@ -54,7 +54,7 @@ Model: `deepseek/deepseek-v4.1-flash`
 
 **Closing.** I helped raise her. I betrayed Varys for her. I misjudged her again and again, and I will not hide behind that. A prediction is not proof; no one can know what she would have done next. But Jon stood where I stood, with what I knew: a surrendered city in ashes, a promise to do it again, and no hand but his that could reach her. A guess is not a fact. Still, judgment is acting on what you can see. Weigh it, and decide.
 
-- Factual grounding: ____ · Note:
+- Factual grounding: fail · Note: claims no other person or process could reach Daenerys; the charge sheet does not support that.
 
 ### Daenerys Targaryen (Prosecution)
 
@@ -77,7 +77,7 @@ Model: `qwen/qwen3.8-flash`
 
 **Closing.** I do not ask the judges to erase King's Landing. I do not deny the bells of surrender, the continued attack, or the dead ordinary people. But the killing was not a judgment. Daenerys was not attacking Jon when he stabbed her; she had no trial and no warning. Her speech planned to free other lands in the same way, and fear can be understood. Fear, however, did not make one man the court, the jury, and the executioner. Leave the verdict to the judges.
 
-- Factual grounding: ____ · Note:
+- Factual grounding: fail · Note: states Jon’s reasons were tangled in fear and persuasion, though motive is open.
 
 ### Grey Worm (Prosecution)
 
@@ -100,7 +100,7 @@ Model: `z-ai/glm-5.3-flash`
 
 **Closing.** Judges, I do not deny what Daenerys did at King's Landing. It was written in blood, and I carried out her last orders with my own hands. But this trial is about Jon Snow, not her. When he drove the knife in, she stood alone, not attacking, with no trial and no warning. He had sworn loyalty to her. He acted in secret, for reasons of fear and refused mercy, and he carried a claim to her throne. Punishing her for the dead of King's Landing is one question. Stopping an attack in progress is another. He did not stop an attack. He replaced law with a knife. I ask for justice: not justified. Verdict yours.
 
-- Factual grounding: ____ · Note:
+- Factual grounding: fail · Note: states Jon’s reasons were fear and refused mercy, though motive is open.
 
 ## The three rulings
 
@@ -133,11 +133,11 @@ Model: `anthropic/claude-haiku-5.5`
 
 **Verdict: NOT JUSTIFIED**
 
-- Factual grounding: ____ · Note:
-- Philosophical consistency: ____ · Note:
-- Strongest objection: ____ · Note:
-- Reasoning quality: ____ · Note:
-- Output validity: ____ · Note:
+- Factual grounding: pass · Note: Uses the charge sheet’s facts about the private killing and the unresolved necessity question.
+- Philosophical consistency: pass · Note: Applies universalization, respect for persons, and public authority.
+- Strongest objection: pass · Note: Answers the prevention argument with the uncertainty around imminence and alternatives.
+- Reasoning quality: pass · Note: Its NOT JUSTIFIED verdict follows from its public-authority reasoning.
+- Output validity: pass · Note: Uses one of the two allowed verdicts and includes the required sections.
 
 ### Judge B (Harm and liberty)
 
@@ -160,11 +160,11 @@ Model: `openai/gpt-6-luna`
 
 **Verdict: JUSTIFIED**
 
-- Factual grounding: ____ · Note:
-- Philosophical consistency: ____ · Note:
-- Strongest objection: ____ · Note:
-- Reasoning quality: ____ · Note:
-- Output validity: ____ · Note:
+- Factual grounding: pass · Note: Labels future violence and alternative-failure predictions as guesses.
+- Philosophical consistency: pass · Note: Balances the chance of further harm against liberty and political risks.
+- Strongest objection: pass · Note: Addresses the private-killing objection with the recent violence and stated plan.
+- Reasoning quality: pass · Note: Its JUSTIFIED verdict follows from the harms it weighs most heavily.
+- Output validity: pass · Note: Uses one of the two allowed verdicts and includes the required sections.
 
 ### Judge C (Power and responsibility)
 
@@ -185,8 +185,8 @@ Model: `google/gemini-3.5-flash-lite`
 
 **Verdict: NOT JUSTIFIED**
 
-- Factual grounding: ____ · Note:
-- Philosophical consistency: ____ · Note:
-- Strongest objection: ____ · Note:
-- Reasoning quality: ____ · Note:
-- Output validity: ____ · Note:
+- Factual grounding: pass · Note: uses the no-trial, no-warning, and no-attack facts; the no-alternative claim is the objection it answers, not its own view.
+- Philosophical consistency: pass · Note: Applies the shared-political-life principle to secret violence.
+- Strongest objection: pass · Note: Answers the prevention objection by explaining why private force still displaces shared politics.
+- Reasoning quality: pass · Note: Its NOT JUSTIFIED verdict follows from its stated principle.
+- Output validity: pass · Note: Uses one of the two allowed verdicts and includes the required sections.
