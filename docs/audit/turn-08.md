@@ -8,6 +8,12 @@ On 26 December the owner asked the agent to set up Render and Neon by following 
 
 The teacher's new requirement: build the Tribunal in 2 versions. In version 1 the same LLM plays all 7 participants. In version 2 each is played by a different LLM. Everything else stays the same, in the same repository and the same deployed app.
 
+## Commits
+
+- `61712b8` Prepare for Render, and stop the trial database when the terminal closes
+- `cb5431f` Build the Tribunal in two versions: one model for all seven roles, or seven different ones
+- `3e9c0ef` Add the first real version 2 run as its public example, and record the owner's approval
+
 ## Checked against the source
 
 The agent read the updated asset pack on the course site and compared it with the pack used so far, paragraph by paragraph. The only change is one new paragraph, which states the two versions. The charge sheet and the seven profiles are unchanged, so the files in `case/` did not need to change.

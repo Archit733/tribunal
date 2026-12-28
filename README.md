@@ -2,9 +2,11 @@
 
 Was Jon Snow justified in killing Daenerys Targaryen?
 
-The Tribunal is a web application, now being built, that puts this one hard decision before a panel of AI agents. Four advocates argue the case, two on each side. Three judges, with profiles based on Kant, Mill and Arendt, then rule separately. Their verdicts appear side by side and are never combined, because **the final judgment stays with the user**.
+The Tribunal is a web application that puts this one hard decision before a panel of AI agents. Four advocates argue the case, two on each side. Three judges, with profiles based on Kant, Mill and Arendt, then rule separately. Their verdicts appear side by side and are never combined, because **the final judgment stays with the user**.
 
 The Tribunal comes in **two versions**. In version 1, one AI model plays all seven roles. In version 2, seven different models play them. Everything else is the same, so the two can be compared. [`SPEC.md`](SPEC.md#6-models-and-limits) lists the models.
+
+**Open it here: <https://tribunal-3d87.onrender.com>**. The free host sleeps when nobody uses it, so the first page can take about a minute. The example runs need no code. Starting a new run needs an access code, because it costs money.
 
 It is made for ethics students who want to see how different principles handle the same facts.
 
@@ -15,10 +17,10 @@ It is made for ethics students who want to see how different principles handle t
 | Official charge sheet and the seven agent profiles | Done |
 | Checks that refuse any advocate or judge reply in the wrong format | Done |
 | Running the seven agents in order, kept apart, with retries and a cost limit | Done |
-| Connection to real AI models through OpenRouter | Done, with [four real runs](docs/runs/) so far |
+| Connection to real AI models through OpenRouter | Done, with [nine real runs](docs/runs/) |
 | Web pages, saved runs, access code, spending limits and an example run | Done |
-| Two versions: one model for all roles, or seven different ones | Done. Version 2 has had one real run so far |
-| The deployed app | Not done yet |
+| Two versions: one model for all roles, or seven different ones | Done, with three real runs of each to compare |
+| The deployed app | Done: <https://tribunal-3d87.onrender.com> |
 
 ## Set it up
 
@@ -98,6 +100,7 @@ A run cannot pass $0.40, whichever version you choose. The app allows 5 runs a d
 | [`docs/audit/`](docs/audit/) | One record per build turn: the instruction, the commits, the checks and the owner's decision |
 | [`LESSONS.md`](LESSONS.md) | Rules added when the agent has to be corrected |
 | [`.claude/`](.claude/) | A reviewer agent that reads a finished branch and reports, but cannot edit |
+| [`docs/evaluation/`](docs/evaluation/) | Checklists for the six evaluation runs, and the two versions compared |
 | [`docs/runs/`](docs/runs/) | Saved real runs, exactly as the models returned them |
 | [`case/`](case/) | The charge sheet and the seven profiles |
 | [`tribunal/`](tribunal/) | The application code |
