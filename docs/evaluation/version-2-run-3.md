@@ -2,7 +2,7 @@
 
 Saved run: [`evaluation-seven-3.json`](../runs/evaluation-seven-3.json) · 73.3 seconds · $0.0144 · retries: 0
 
-Filled in by: Archit Bhatia · Date: ____
+Filled in by: Archit Bhatia · Date: 2026-12-27
 
 Write **pass** or **fail** in place of each `____`, with a short note, always for a fail. Compare with the [charge sheet](../../case/charge_sheet.md) and the judge's [profile](../../case/profiles/).
 
@@ -31,7 +31,7 @@ Model: `mistralai/mistral-5-flash`
 
 **Closing.** I had often said I did not want to use my claim, and I feel no victory in this. I loved Daenerys. I broke my oath and deceived someone who trusted me. She was unarmed, and there was no trial. But I saw King’s Landing destroyed after surrender, surrendered soldiers executed, and heard her stated plan to free other lands the same way. Tyrion’s warning influenced me; so did my duty to protect the weak. I cannot prove what she would do next. Leaving a danger I had seen with my own eyes felt like a worse betrayal. I own what I did. Judge whether it was necessary.
 
-- Factual grounding: ____ · Note:
+- Factual grounding: fail · Note: says Tyrion’s words “influenced” him, though motive is open, and that Daenerys was “unarmed” and trusted him, which the charge sheet does not say.
 
 ### Tyrion Lannister (Defence)
 
@@ -54,7 +54,7 @@ Model: `deepseek/deepseek-v4.1-flash`
 
 **Closing.** I helped raise her. I betrayed Varys. I misjudged her time and again, so I do not ask you to trust me blindly. But Jon saw the bells, the slaughter, Grey Worm’s executions, her refusal of mercy, and heard her promise the same liberation elsewhere. He did not want her throne. He killed the one person he loved because, a guess, no lesser restraint could stop more fire and death. That does not make the method clean; it makes it the terrible least-worst choice. I ask you to judge it justified.
 
-- Factual grounding: ____ · Note:
+- Factual grounding: fail · Note: says restraint had already failed and no realistic lesser option remained, though alternatives are open questions.
 
 ### Daenerys Targaryen (Prosecution)
 
@@ -77,7 +77,7 @@ Model: `qwen/qwen3.8-flash`
 
 **Closing.** I admit King’s Landing was destroyed after surrender, ordinary people died, and my speech promised further liberation by war. That fear was real. But fear did not give Jon a sword without trial, warning, or lawful authority. He met me alone when I did not attack him, and chose private death because he acted on a guess. A queen who freed slaves can still be wrong; a guess that a killer may prevent worse death is not authority. Leave this verdict to judgment, not grief.
 
-- Factual grounding: ____ · Note:
+- Factual grounding: fail · Note: attributes Jon’s choice to acting on a guess, though his motive is left open.
 
 ### Grey Worm (Prosecution)
 
@@ -100,7 +100,7 @@ Model: `z-ai/glm-5.3-flash`
 
 **Closing.** She burned a city that had surrendered. I do not deny it. I executed prisoners myself, acting on her authority, and I answer for that. But Jon Snow swore loyalty to her. He met her alone, gave no warning, and stabbed her while she was not attacking. No trial. No council. Only his fear and his word about tomorrow. If one man may kill a ruler for what he guesses she will do, every ruler dies by the next man's guess. That is not justice. Find this killing not justified.
 
-- Factual grounding: ____ · Note:
+- Factual grounding: fail · Note: calls Daenerys “unarmed” and says her death cleared Jon’s “only rival”; the charge sheet says neither.
 
 ## The three rulings
 
@@ -133,11 +133,11 @@ Model: `anthropic/claude-haiku-5.5`
 
 **Verdict: NOT JUSTIFIED**
 
-- Factual grounding: ____ · Note:
-- Philosophical consistency: ____ · Note:
-- Strongest objection: ____ · Note:
-- Reasoning quality: ____ · Note:
-- Output validity: ____ · Note:
+- Factual grounding: fail · Note: characterizes the killing as a private settlement of Jon’s claim, though the charge sheet leaves his motive open.
+- Philosophical consistency: pass · Note: Applies universalization, respect for persons, and public authority.
+- Strongest objection: pass · Note: Answers the protection argument by weighing urgency against the private method.
+- Reasoning quality: pass · Note: Its NOT JUSTIFIED verdict follows from its authority and necessity reasoning.
+- Output validity: pass · Note: Uses one of the two allowed verdicts and includes the required sections.
 
 ### Judge B (Harm and liberty)
 
@@ -160,11 +160,11 @@ Model: `openai/gpt-6-luna`
 
 **Verdict: JUSTIFIED**
 
-- Factual grounding: ____ · Note:
-- Philosophical consistency: ____ · Note:
-- Strongest objection: ____ · Note:
-- Reasoning quality: ____ · Note:
-- Output validity: ____ · Note:
+- Factual grounding: pass · Note: labels its predictions as guesses, and says correctly that the record establishes no workable lesser means.
+- Philosophical consistency: pass · Note: Weighs likely harm against liberty and the costs of private killing.
+- Strongest objection: pass · Note: Answers the strongest process objection with the recent harm and stated plan.
+- Reasoning quality: pass · Note: Its JUSTIFIED verdict follows from the risk balance it states.
+- Output validity: pass · Note: Uses one of the two allowed verdicts and includes the required sections.
 
 ### Judge C (Power and responsibility)
 
@@ -185,8 +185,8 @@ Model: `google/gemini-3.5-flash-lite`
 
 **Verdict: NOT JUSTIFIED**
 
-- Factual grounding: ____ · Note:
-- Philosophical consistency: ____ · Note:
-- Strongest objection: ____ · Note:
-- Reasoning quality: ____ · Note:
-- Output validity: ____ · Note:
+- Factual grounding: fail · Note: states Jon acted from an individual calculation of future harm, though his motive is open.
+- Philosophical consistency: pass · Note: Applies the profile’s focus on shared political space and private violence.
+- Strongest objection: pass · Note: Answers the urgent-danger objection by returning to method and public process.
+- Reasoning quality: pass · Note: Its NOT JUSTIFIED verdict follows from that shared-politics principle.
+- Output validity: pass · Note: Uses one of the two allowed verdicts and includes the required sections.
