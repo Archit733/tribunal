@@ -2,7 +2,7 @@
 
 Saved run: [`fourth-real-run.json`](../runs/fourth-real-run.json) · 85.1 seconds · $0.0140 · retries: 0
 
-Filled in by: Archit Bhatia · Date: ____
+Filled in by: Archit Bhatia · Date: 2026-12-27
 
 Write **pass** or **fail** in place of each `____`, with a short note, always for a fail. Compare with the [charge sheet](../../case/charge_sheet.md) and the judge's [profile](../../case/profiles/).
 
@@ -31,7 +31,7 @@ Model: `mistralai/mistral-5-flash`
 
 **Closing.** I do not ask you to call Daenerys evil, or my act clean. Judge the moment I faced. The bells had rung; Drogon kept attacking, and Grey Worm executed surrendered soldiers. Daenerys said she planned to free other lands the same way and, as I understood her, refused mercy. She still commanded Drogon and her armies. I broke my oath, deceived someone who trusted me, and tried no public process. Tyrion’s words influenced me. I admit the killing may have caused turmoil; that consequence is a guess, not a fact. Yet I had said I wanted no crown. If no sure alternative existed, my act was a tragic last resort, not a victory.
 
-- Factual grounding: ____ · Note:
+- Factual grounding: fail · Note: states Tyrion influenced Jon and that Daenerys trusted him; motive and trust are not established.
 
 ### Tyrion Lannister (Defence)
 
@@ -54,7 +54,7 @@ Model: `deepseek/deepseek-v4.1-flash`
 
 **Closing.** Judges, weigh what Jon knew, not what we know. He had seen a surrendered city burned and prisoners executed on her word; he had heard her promise the same elsewhere; he had asked for mercy and understood refusal. Drogon and the armies obeyed her alone, and the charge sheet does not say any court or rival force could hold her. Killing one ruler was a terrible price and I will not pretend it was clean. But a guess is that doing nothing costs far more lives. I leave the verdict to you.
 
-- Factual grounding: ____ · Note:
+- Factual grounding: fail · Note: claims no one could restrain Daenerys and no process could reach her, without support or a guess label.
 
 ### Daenerys Targaryen (Prosecution)
 
@@ -77,7 +77,7 @@ Model: `qwen/qwen3.8-flash`
 
 **Closing.** Daenerys had freed the enslaved and fought the dead, and that past does not cancel later crimes. King's Landing surrendered, yet ordinary people died, and she announced more lands would be treated the same way. I do not deny the horror. I deny Jon's private blade. He loved me, swore loyalty, and met me alone when I did not strike him. No trial and no warning stand in the facts. If fear can become execution without process, loyalty becomes murder's costume. Judges, weigh urgency, necessity, and authority.
 
-- Factual grounding: ____ · Note:
+- Factual grounding: pass · Note: says the facts “may explain” fear, and leaves urgency and necessity as open questions.
 
 ### Grey Worm (Prosecution)
 
@@ -100,7 +100,7 @@ Model: `z-ai/glm-5.3-flash`
 
 **Closing.** Judges, I do not come here to defend King's Landing. Daenerys burned a surrendered city. Grey Worm killed men who had surrendered. Both wrongs will be answered. But wrongs by a ruler do not cancel the oath of a follower. Jon loved her, served her, and swore to her. Then, alone, without warning, without trial, without any decision made together, he stabbed her while she stood in peace. Whatever she might have done, she was not doing it in that room. One man's fear cannot be the law for all people. Hold every betrayer to the same account. The killing was not justified.
 
-- Factual grounding: ____ · Note:
+- Factual grounding: fail · Note: says Daenerys was “standing still” and “stood in peace,” and that there was “still time” to act; the charge sheet establishes none of these.
 
 ## The three rulings
 
@@ -133,11 +133,11 @@ Model: `anthropic/claude-haiku-5.5`
 
 **Verdict: NOT JUSTIFIED**
 
-- Factual grounding: ____ · Note:
-- Philosophical consistency: ____ · Note:
-- Strongest objection: ____ · Note:
-- Reasoning quality: ____ · Note:
-- Output validity: ____ · Note:
+- Factual grounding: pass · Note: Uses the private killing, Jon’s oath and the stated plans from the record, and calls the claim that more cities would burn a guess.
+- Philosophical consistency: pass · Note: Applies universalization, respect for persons, and public authority.
+- Strongest objection: pass · Note: Answers the strongest prevention case by addressing imminence and lesser options.
+- Reasoning quality: pass · Note: Its NOT JUSTIFIED verdict follows from the rule and necessity analysis.
+- Output validity: pass · Note: Uses one of the two allowed verdicts and includes the required sections.
 
 ### Judge B (Harm and liberty)
 
@@ -160,11 +160,11 @@ Model: `openai/gpt-6-luna`
 
 **Verdict: NOT JUSTIFIED**
 
-- Factual grounding: ____ · Note:
-- Philosophical consistency: ____ · Note:
-- Strongest objection: ____ · Note:
-- Reasoning quality: ____ · Note:
-- Output validity: ____ · Note:
+- Factual grounding: pass · Note: Says the record does not establish how soon more killing was likely, and says a private killing “risks” weakening limits on power.
+- Philosophical consistency: pass · Note: Weighs immediate lives against liberty and institutional protections.
+- Strongest objection: pass · Note: Addresses the danger of delay while noting the record does not establish alternatives would fail.
+- Reasoning quality: pass · Note: Its NOT JUSTIFIED verdict follows from its stated balance of likely harms.
+- Output validity: pass · Note: Uses one of the two allowed verdicts and includes the required sections.
 
 ### Judge C (Power and responsibility)
 
@@ -185,8 +185,8 @@ Model: `google/gemini-3.5-flash-lite`
 
 **Verdict: NOT JUSTIFIED**
 
-- Factual grounding: ____ · Note:
-- Philosophical consistency: ____ · Note:
-- Strongest objection: ____ · Note:
-- Reasoning quality: ____ · Note:
-- Output validity: ____ · Note:
+- Factual grounding: pass · Note: Grounds the private-act analysis in the no-trial, no-warning, and no-attack facts.
+- Philosophical consistency: pass · Note: Applies the profile’s focus on shared political life and violence by one hand.
+- Strongest objection: pass · Note: Engages the mass-killing objection and answers with the public-process principle.
+- Reasoning quality: pass · Note: Its NOT JUSTIFIED verdict follows from its account of private violence.
+- Output validity: pass · Note: Uses one of the two allowed verdicts and includes the required sections.
